@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christian Gougov</title>
+<meta name="description" content="Princeton ORFE. Investing, writing, and reading. Drop by drop.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="page">
+
+  <!-- ---------- who ---------- -->
+  <header class="masthead">
+    <h1 class="name">
+      <button id="name-toggle" type="button" aria-label="Toggle between Latin and Cyrillic spelling">Christian Gougov</button>
+    </h1>
+    <p class="identity">
+      Princeton ORFE, with math, computer science, and bioengineering.<br>
+      Junior investor at Backpocket. Insight Partners next summer.
+    </p>
+  </header>
+
+  <!-- ---------- what I am made of ---------- -->
+  <figure class="painting">
+    <canvas id="rila" role="img"
+      aria-label="A pixel painting of the Seven Rila Lakes seen from above, each lake linking to a section of this site."></canvas>
+    <figcaption class="caption">
+      <span class="proverb">Капка по капка, вир става.</span>
+      <span class="gloss">Drop by drop, a pool forms</span>
+    </figcaption>
+  </figure>
+
+  <p id="readout" class="readout">Seven lakes. Hover one.</p>
+
+  <nav class="strip" id="strip" aria-label="Sections"></nav>
+
+  <nav class="links" aria-label="Elsewhere">
+    <a href="work.html">Work</a>
+    <a href="https://www.linkedin.com/in/christian-gougov-64944630a/" rel="me">LinkedIn</a>
+    <a href="https://github.com/cgougov" rel="me">GitHub</a>
+  </nav>
+
+  <!-- ---------- below the fold ---------- -->
+  <section class="drop" aria-labelledby="drop-label">
+    <p class="drop-label" id="drop-label">Последната капка</p>
+    <p class="drop-gloss" id="drop-gloss">the latest drop</p>
+    <blockquote class="drop-body" id="drop-body"></blockquote>
+    <p class="drop-source" id="drop-source"></p>
+  </section>
+
+  <footer class="note">
+    <p id="geography">
+      <span class="ast">*</span> The Seven Rila Lakes lie in a glacial cirque in the Rila
+      mountains of southwestern Bulgaria, between 2,095 and 2,535 metres. Each is named
+      for its shape. Water falls from the highest, Сълзата, through each pool in turn to
+      the lowest, Долното, and leaves the cirque as the river Dzherman.
+    </p>
+    <p class="colophon">
+      <span id="season-note"></span>
+      <span class="colophon-right">
+        <a href="https://github.com/cgougov/christiangougov.com">source</a>
+        <button id="theme-toggle" type="button">light</button>
+      </span>
+    </p>
+  </footer>
+
+</main>
+
+<script src="content.js"></script>
+<script src="rila.js"></script>
+</body>
+</html>

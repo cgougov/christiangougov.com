@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work &middot; Christian Gougov</title>
+<meta name="description" content="Stuff I wrote">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="page page-wide">
+
+  <header class="work-head">
+    <a class="back" href="index.html">&larr; back</a>
+    <h1>Work</h1>
+    <p>Complete pieces. Memos, analyses, and essays, in full rather than in summary.</p>
+  </header>
+
+  <div class="shelf" id="shelf"></div>
+
+  <footer class="note" style="margin-top:3.5rem">
+    <p class="colophon">
+      <span>Christian Gougov</span>
+      <span class="colophon-right">
+        <a href="https://github.com/cgougov">GitHub</a>
+        <button id="theme-toggle" type="button">light</button>
+      </span>
+    </p>
+  </footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="content.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ----- theme ----- */
+  var STORE = 'theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  function sync() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; }
+  sync();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(STORE, next); } catch (e) {}
+    sync();
+  });
+
+  /* ----- the shelf ----- */
+  var raw = (window.SITE && window.SITE.WORKS) || [];
+  var shelf = document.getElementById('shelf');
+
+  /* An entry can be a full object, or just a path string. A bare string
+     gets its title guessed from the filename, so you can add a piece in
+     five seconds and write the blurb later. */
+  function normalise(w) {
+    if (typeof w !== 'string') return w;
+    var name = w.split('/').pop().replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ');
+    return { file: w, title: name.charAt(0).toUpperCase() + name.slice(1) };
+  }
+
+  var works = raw.map(normalise);
+
+  if (!works.length) {
+    shelf.innerHTML = '<p class="work-empty">Nothing published yet.</p>';
+    return;
+  }
+
+  var THUMB_W = 260;
+
+  works.forEach(function (w) {
+    var href = w.file || w.url || '#';
+
+    var card = document.createElement('a');
+    card.className = 'card';
+    card.href = href;
+    if (w.file) card.target = '_blank';
+    card.setAttribute('rel', 'noopener');
+
+    var meta = [w.kind, w.date].filter(Boolean).join('  \u00b7  ');
+
+    card.innerHTML =
+      '<span class="thumb"><canvas></canvas><span class="thumb-fallback">' +
+        (w.kind || 'Document') + '</span></span>' +
+      '<span class="card-meta">' + meta + '</span>' +
+      '<span class="card-title">' + w.title + '</span>' +
+      (w.blurb ? '<span class="card-blurb">' + w.blurb + '</span>' : '');
+
+    shelf.appendChild(card);
+
+    if (w.file && window.pdfjsLib) card.dataset.pdf = w.file;
+  });
+
+  /* ----- render page one, only when the card scrolls into view ----- */
+
+  if (!window.pdfjsLib) return;
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  function renderThumb(card) {
+    var url = card.dataset.pdf;
+    var canvas = card.querySelector('canvas');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    pdfjsLib.getDocument(url).promise.then(function (pdf) {
+      return pdf.getPage(1);
+    }).then(function (page) {
+      var base = page.getViewport({ scale: 1 });
+      var vp = page.getViewport({ scale: (THUMB_W / base.width) * dpr });
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      canvas.style.aspectRatio = base.width + ' / ' + base.height;
+      return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    }).then(function () {
+      card.classList.add('has-thumb');
+    }).catch(function () {
+      /* no file, bad path, or opened over file:// — the fallback tile stays */
+    });
+  }
+
+  var cards = shelf.querySelectorAll('.card[data-pdf]');
+
+  if (!('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(cards, renderThumb);
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { renderThumb(en.target); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '200px' });
+
+  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+})();
+</script>
+</body>
+</html>
