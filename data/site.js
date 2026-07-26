@@ -15,8 +15,8 @@ window.SITE.LAKES = {
   bliznaka:    { use: "marginalia", url: "marginalia.html", live: true },
   trilistnika: { use: "about",      url: "about.html", live: true },
   ribnoto:     {
-    use: "building",
-    url: "https://github.com/cgougov",
+    use: "meet",
+    url: "https://calendly.com/cg5336-princeton/30min",
     target: "_blank",
     live: true
   },

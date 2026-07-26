@@ -95,7 +95,7 @@ is something behind it.
 | `babreka` | Бъбрекът | The Kidney | 2,282 m | reading |
 | `bliznaka` | Близнака | The Twin | 2,243 m | marginalia |
 | `trilistnika` | Трилистника | The Trefoil | 2,216 m | about |
-| `ribnoto` | Рибното | The Fish | 2,184 m | building |
+| `ribnoto` | Рибното | The Fish | 2,184 m | meet |
 | `dolnoto` | Долното | The Lower | 2,095 m | contact |
 
 Altitudes are the commonly cited figures. Check them against a Bulgarian source
