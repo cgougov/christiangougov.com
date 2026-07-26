@@ -526,19 +526,46 @@
     var bird = document.createElement('span');
     bird.className = 'strip-bird';
     bird.setAttribute('aria-hidden', 'true');
+    bird.innerHTML =
+      '<svg viewBox="0 0 16 11" focusable="false">' +
+        '<g class="bird-rest">' +
+          '<rect x="5" y="3" width="6" height="4"/>' +
+          '<rect x="10" y="2" width="3" height="3"/>' +
+          '<rect x="13" y="3" width="2" height="1"/>' +
+          '<rect x="3" y="4" width="2" height="2"/>' +
+          '<rect x="7" y="7" width="1" height="2"/>' +
+          '<rect x="10" y="7" width="1" height="2"/>' +
+        '</g>' +
+        '<g class="bird-flight">' +
+          '<rect x="6" y="4" width="5" height="3"/>' +
+          '<rect x="10" y="3" width="3" height="3"/>' +
+          '<rect x="13" y="4" width="2" height="1"/>' +
+          '<rect x="4" y="5" width="2" height="1"/>' +
+          '<rect class="bird-wing bird-wing-left" x="2" y="2" width="5" height="2"/>' +
+          '<rect class="bird-wing bird-wing-right" x="10" y="1" width="4" height="2"/>' +
+        '</g>' +
+      '</svg>';
     strip.appendChild(bird);
 
     var current = liveItems[0];
-    var timer = null;
+    var restTimer = null;
+    var flightFrame = null;
+    var BIRD_W = 16, BIRD_H = 11;
 
-    function position(item, immediate) {
+    function perch(item) {
       var stripRect = strip.getBoundingClientRect();
       var iconRect = item.querySelector('.lake-mark').getBoundingClientRect();
-      var x = iconRect.left - stripRect.left + iconRect.width / 2;
-      var y = iconRect.top - stripRect.top - 2;
-      bird.classList.toggle('no-transition', immediate);
-      bird.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-      if (immediate) requestAnimationFrame(function () { bird.classList.remove('no-transition'); });
+      return {
+        x: Math.max(0, Math.min(stripRect.width - BIRD_W,
+          iconRect.left - stripRect.left + iconRect.width / 2 - BIRD_W / 2)),
+        y: Math.max(0, Math.min(stripRect.height - BIRD_H,
+          iconRect.top - stripRect.top - BIRD_H + 3))
+      };
+    }
+
+    function position(point) {
+      bird.style.transform =
+        'translate(' + point.x.toFixed(1) + 'px,' + point.y.toFixed(1) + 'px)';
     }
 
     function chooseNext() {
@@ -548,21 +575,73 @@
       return next;
     }
 
-    function restThenHop() {
-      timer = setTimeout(function () {
-        current = chooseNext();
-        position(current, false);
-        setTimeout(restThenHop, 900);
+    function scheduleFlight() {
+      restTimer = setTimeout(function () {
+        flyTo(chooseNext());
       }, 3000 + Math.random() * 2000);
     }
 
+    function land(item) {
+      current = item;
+      bird.classList.remove('is-flying', 'wing-up');
+      current.classList.add('bird-perch');
+      position(perch(current));
+      scheduleFlight();
+    }
+
+    function flyTo(next) {
+      if (next === current) { scheduleFlight(); return; }
+
+      current.classList.remove('bird-perch');
+      bird.classList.add('is-flying');
+
+      var start = perch(current);
+      var end = perch(next);
+      var stripRect = strip.getBoundingClientRect();
+      var control = {
+        x: Math.max(0, Math.min(stripRect.width - BIRD_W, (start.x + end.x) / 2)),
+        y: Math.max(0, Math.min(start.y, end.y) - 18)
+      };
+      var began = performance.now();
+      var duration = 950;
+
+      function frame(ts) {
+        var t = Math.min((ts - began) / duration, 1);
+        var inv = 1 - t;
+        var point = {
+          x: inv * inv * start.x + 2 * inv * t * control.x + t * t * end.x,
+          y: inv * inv * start.y + 2 * inv * t * control.y + t * t * end.y
+        };
+        point.x = Math.max(0, Math.min(stripRect.width - BIRD_W, point.x));
+        point.y = Math.max(0, Math.min(stripRect.height - BIRD_H, point.y));
+        position(point);
+        bird.classList.toggle('wing-up', Math.floor((ts - began) / 120) % 2 === 0);
+
+        if (t < 1) flightFrame = requestAnimationFrame(frame);
+        else {
+          flightFrame = null;
+          land(next);
+        }
+      }
+
+      flightFrame = requestAnimationFrame(frame);
+    }
+
     requestAnimationFrame(function () {
-      position(current, true);
-      restThenHop();
+      position(perch(current));
+      current.classList.add('bird-perch');
+      scheduleFlight();
     });
 
     window.addEventListener('resize', function () {
-      if (timer) position(current, true);
+      if (restTimer) clearTimeout(restTimer);
+      if (flightFrame) cancelAnimationFrame(flightFrame);
+      flightFrame = null;
+      bird.classList.remove('is-flying', 'wing-up');
+      liveItems.forEach(function (item) { item.classList.remove('bird-perch'); });
+      current.classList.add('bird-perch');
+      position(perch(current));
+      scheduleFlight();
     });
   }
 

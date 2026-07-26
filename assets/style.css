@@ -166,17 +166,34 @@ button.strip-item {
   z-index: 2;
   top: 0;
   left: 0;
-  width: 2px;
-  height: 2px;
-  color: var(--ink-faint);
-  background: currentColor;
-  box-shadow: -2px -1px 0 currentColor, 2px -1px 0 currentColor;
+  width: 16px;
+  height: 11px;
+  color: var(--ink);
   pointer-events: none;
-  opacity: 0.72;
-  transition: transform 900ms ease, opacity 120ms ease;
+  opacity: 0.84;
+  will-change: transform;
+  transition: opacity 120ms ease;
 }
 
-.strip-bird.no-transition { transition: none; }
+.strip-bird svg {
+  display: block;
+  width: 16px;
+  height: 11px;
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+.strip-bird .bird-flight { display: none; }
+.strip-bird.is-flying .bird-rest { display: none; }
+.strip-bird.is-flying .bird-flight { display: block; }
+.strip-bird .bird-wing { transform-box: fill-box; transform-origin: center; }
+.strip-bird.is-flying.wing-up .bird-wing-left { transform: translateY(-1px); }
+.strip-bird.is-flying.wing-up .bird-wing-right { transform: translateY(1px); }
+
+.strip:not(.user-active) .strip-item.bird-perch .lake-mark polygon {
+  stroke-width: 1.75;
+}
+
 .strip.user-active .strip-bird { opacity: 0.24; }
 
 /* ---------- latest drop ---------- */
