@@ -10,18 +10,21 @@ A personal homepage. The Seven Rila Lakes, drawn in pixels, used as navigation.
 
 | File | What it is | Edit it? |
 |---|---|---|
-| `content.js` | Latest drop, lake links, work list | **Yes, this is the one** |
 | `index.html` | Header text and the footnote | When your role changes |
 | `work.html` | The Work page shell | Rarely |
-| `style.css` | Palette, type, layout | Rarely |
-| `rila.js` | Lake geometry, seasons, rendering | Rarely |
+| `reading.html` | The Reading page shell | Rarely |
+| `marginalia.html` | The Marginalia page shell | Rarely |
+| `data/site.js` | Lake links and state | When a section changes |
+| `data/marginalia.js` | Quotes, newest first | **When adding a quote** |
+| `data/reading.js` | Reading list and ratings | **When updating books** |
+| `data/works.js` | Work shelf entries | **When adding work** |
+| `assets/style.css` | Palette, type, layout | Rarely |
+| `assets/rila.js` | Lake geometry, seasons, rendering | Rarely |
 
 ## Running it
 
-Open `index.html` in a browser. No build step, no npm, no server.
-
-Content lives in `content.js` rather than a `.json` file specifically so this
-works from `file://`. A JSON file fetched from disk gets blocked by the browser.
+Run the folder with Live Server in VS Code. There is no build step, npm, or
+framework. The Work page needs a local server to render PDF previews.
 
 ## Page order
 
@@ -33,18 +36,18 @@ That order is the argument. Who I am, what I am made of, where to find me.
 
 ## Posting an update
 
-Open `content.js`, change `LATEST_DROP`, save.
+Add a quote to the top of the array in `data/marginalia.js`:
 
 ```js
-LATEST_DROP: {
-  type: "quote",              // "quote" sets it in italics, "book" sets it roman
+{
   text: "...",
   source: "...",
   date: "2026-08-04"
 }
 ```
 
-The date is visible on purpose. It is a staleness detector pointed at you.
+The first entry appears automatically on the homepage as the latest drop. The
+date is visible on purpose. It is a staleness detector pointed at you.
 
 ## Adding a piece to Work
 
@@ -55,7 +58,7 @@ published, and it survives you changing Google accounts.
 1. Export the piece from Docs or Word as a PDF.
 2. Save it into the `work/` folder in this repo. Lowercase, hyphens, no spaces:
    `work/gp-led-secondaries.pdf`
-3. Add an entry at the top of `WORKS` in `content.js`:
+3. Add an entry to `WORKS` in `data/works.js`:
 
 ```js
 {
@@ -79,7 +82,7 @@ security rule, not a bug in the page.
 
 ## Turning on a lake
 
-Three of the seven are live. To switch another on, give it a url and set
+Four of the seven are live. To switch another on, give it a URL and set
 `live: true`. A lake that isn't live still appears in the painting, it just
 isn't clickable and reads muted in the strip. Don't switch one on until there
 is something behind it.
@@ -116,13 +119,14 @@ The palette follows the actual month, no interaction required.
 - June to August: full summer
 - September to November: ochre and rust
 
-To preview another season, change `var SEASON = seasonNow();` in `rila.js` to
+To preview another season, change `var SEASON = seasonNow();` in `assets/rila.js` to
 `var SEASON = 'winter';` and change it back before deploying.
 
 ## Refining the lake shapes
 
-The lakes are hand-authored polygons in `rila.js`, written in a 140 x 100 design
-grid. They are close, but they are drawn from description rather than traced.
+The lakes are hand-authored polygons in `assets/rila.js`, written in a 140 x
+100 design grid. They are close, but they are drawn from description rather
+than traced.
 
 To make them exact: open an aerial photograph of the cirque, overlay a 140 x 100
 grid, read off the vertices, replace the `poly` arrays. Nothing else changes.
@@ -161,9 +165,8 @@ waiting period.
 
 ## Before you publish
 
-- [ ] Point the three live Google Docs at real documents, set to
-      **anyone with the link, Viewer**, not Editor
-- [ ] Delete the example entry in `WORKS`
+- [ ] Check every live lake destination
+- [ ] Check the Work PDFs and Reading essay links
 - [ ] Check the altitudes
 - [ ] Look at it on a phone
 
