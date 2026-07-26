@@ -296,60 +296,6 @@
     ctx.restore();
   }
 
-  function lakeCentre(k) {
-    var poly = LAKES[k].scaled;
-    var total = poly.reduce(function (sum, point) {
-      sum.x += point[0]; sum.y += point[1]; return sum;
-    }, { x: 0, y: 0 });
-    return { x: total.x / poly.length, y: total.y / poly.length };
-  }
-
-  var birdAt = liveLakeIndexes[0];
-  var birdFrom = birdAt;
-  var birdTo = birdAt;
-  var birdMoveStart = 0;
-  var birdRestUntil = 0;
-  var birdPosition = lakeCentre(birdAt);
-
-  function chooseBirdDestination() {
-    if (liveLakeIndexes.length < 2) return birdAt;
-    var next = birdAt;
-    while (next === birdAt) {
-      next = liveLakeIndexes[Math.floor(Math.random() * liveLakeIndexes.length)];
-    }
-    return next;
-  }
-
-  function drawBird(ts) {
-    if (!birdRestUntil) birdRestUntil = ts + 3500;
-    if (!birdMoveStart && ts >= birdRestUntil) {
-      birdFrom = birdAt;
-      birdTo = chooseBirdDestination();
-      birdMoveStart = ts;
-    }
-
-    if (birdMoveStart) {
-      var progress = Math.min((ts - birdMoveStart) / 1200, 1);
-      var from = lakeCentre(birdFrom), to = lakeCentre(birdTo);
-      birdPosition.x = from.x + (to.x - from.x) * progress;
-      birdPosition.y = from.y + (to.y - from.y) * progress - Math.sin(progress * Math.PI) * 7;
-      if (progress >= 1) {
-        birdAt = birdTo;
-        birdMoveStart = 0;
-        birdRestUntil = ts + 3500 + Math.random() * 3000;
-      }
-    }
-
-    var x = Math.round(birdPosition.x), y = Math.round(birdPosition.y);
-    ctx.save();
-    ctx.fillStyle = mode() === 'dark' ? '#E7E4DA' : '#14201B';
-    ctx.globalAlpha = 0.78;
-    ctx.fillRect(x, y, 1, 1);
-    ctx.fillRect(x - 1, y - 1, 1, 1);
-    ctx.fillRect(x + 1, y - 1, 1, 1);
-    ctx.restore();
-  }
-
   var nextStarAt = 0;
   var starStart = 0;
 
@@ -391,7 +337,6 @@
       liveLakeIndexes.forEach(function (k) { drawLakeGlow(k, pulse); });
     }
     if (activeK >= 0) drawLakeGlow(activeK, mode() === 'dark' ? 0.28 : 0.42);
-    drawBird(ts);
     drawStar(ts);
   }
 
@@ -419,6 +364,7 @@
     Object.keys(stripByLake).forEach(function (id) {
       stripByLake[id].classList.toggle('lit', k >= 0 && id === LAKES[k].id);
     });
+    strip.classList.toggle('user-active', k >= 0);
     if (Date.now() < messageUntil) return;
     if (k < 0) { readout.textContent = ''; return; }
     var l = LAKES[k], c = cfg[l.id] || {};
@@ -564,6 +510,63 @@
     strip.appendChild(item);
     stripByLake[l.id] = item;
   });
+
+  /* ----- the bird: a guide to the strip navigation ----- */
+
+  function startStripBird() {
+    if (reduced) return;
+
+    var liveItems = STRIP_ORDER.filter(function (id) {
+      return cfg[id] && cfg[id].live;
+    }).map(function (id) {
+      return stripByLake[id];
+    });
+    if (!liveItems.length) return;
+
+    var bird = document.createElement('span');
+    bird.className = 'strip-bird';
+    bird.setAttribute('aria-hidden', 'true');
+    strip.appendChild(bird);
+
+    var current = liveItems[0];
+    var timer = null;
+
+    function position(item, immediate) {
+      var stripRect = strip.getBoundingClientRect();
+      var iconRect = item.querySelector('.lake-mark').getBoundingClientRect();
+      var x = iconRect.left - stripRect.left + iconRect.width / 2;
+      var y = iconRect.top - stripRect.top - 2;
+      bird.classList.toggle('no-transition', immediate);
+      bird.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      if (immediate) requestAnimationFrame(function () { bird.classList.remove('no-transition'); });
+    }
+
+    function chooseNext() {
+      if (liveItems.length < 2) return current;
+      var next = current;
+      while (next === current) next = liveItems[Math.floor(Math.random() * liveItems.length)];
+      return next;
+    }
+
+    function restThenHop() {
+      timer = setTimeout(function () {
+        current = chooseNext();
+        position(current, false);
+        setTimeout(restThenHop, 900);
+      }, 3000 + Math.random() * 2000);
+    }
+
+    requestAnimationFrame(function () {
+      position(current, true);
+      restThenHop();
+    });
+
+    window.addEventListener('resize', function () {
+      if (timer) position(current, true);
+    });
+  }
+
+  startStripBird();
 
   /* ----- latest drop: the newest marginalia entry ----- */
 

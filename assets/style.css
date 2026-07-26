@@ -121,6 +121,7 @@ body {
 /* ---------- the seven ---------- */
 
 .strip {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
@@ -159,6 +160,24 @@ button.strip-item {
 .strip .use { color: currentColor; margin-top: 5px; }
 .strip .soon { color: var(--ink-faint); margin-top: 2px; }
 .strip-item.dim { color: var(--ink-faint); cursor: default; }
+
+.strip-bird {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  color: var(--ink-faint);
+  background: currentColor;
+  box-shadow: -2px -1px 0 currentColor, 2px -1px 0 currentColor;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: transform 900ms ease, opacity 120ms ease;
+}
+
+.strip-bird.no-transition { transition: none; }
+.strip.user-active .strip-bird { opacity: 0.24; }
 
 /* ---------- latest drop ---------- */
 
@@ -370,5 +389,5 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #rila, body { transition: none; }
+  #rila, body, .strip-bird { transition: none; }
 }
