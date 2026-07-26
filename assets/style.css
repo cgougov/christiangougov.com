@@ -71,6 +71,17 @@ body {
   margin: 0.85rem 0 0;
 }
 
+.writing-link {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  margin-top: 0.8rem;
+}
+
+.writing-link:hover { color: var(--red); }
+
 /* ---------- painting ---------- */
 
 .painting { margin: 0; text-align: center; }
@@ -145,28 +156,6 @@ body {
 .strip a.dim { cursor: default; }
 .strip a.dim .bg { color: var(--ink-faint); }
 
-/* ---------- elsewhere ---------- */
-
-.links {
-  display: flex;
-  justify-content: center;
-  gap: 1.75rem;
-  margin: 1.85rem 0 0;
-  padding-top: 1.25rem;
-  border-top: 0.5px solid var(--rule);
-}
-
-.links a {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-soft);
-  text-decoration: none;
-  padding: 2px 0;
-  border-bottom: 0.5px solid transparent;
-}
-
-.links a:hover { color: var(--ink); border-bottom-color: var(--red); }
-
 /* ---------- latest drop ---------- */
 
 .drop { border-top: 0.5px solid var(--rule); margin: 3.25rem 0 0; padding: 1.5rem 0 0; }
@@ -194,6 +183,7 @@ body {
 }
 
 .colophon-right { display: flex; gap: 1rem; align-items: center; }
+.colophon .email { color: var(--ink-faint); user-select: text; }
 
 .colophon a { color: var(--ink-faint); text-decoration: none; border-bottom: 0.5px solid var(--rule); }
 .colophon a:hover { color: var(--red); }
@@ -364,7 +354,6 @@ a:focus-visible, button:focus-visible {
   .proverb { font-size: 1.05rem; }
   .identity { font-size: 0.85rem; }
   .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-  .links { gap: 1.25rem; }
   .work-grid { grid-template-columns: 1fr; gap: 2rem; }
   .page-wide { max-width: none; }
   #rila { cursor: pointer; }
