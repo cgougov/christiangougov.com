@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &middot; Christian Gougov</title>
+<meta name="description" content="About Christian Gougov and the Seven Rila Lakes.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="page page-wide">
+
+  <header class="work-head">
+    <a class="back" href="index.html">&larr; back</a>
+    <h1>About</h1>
+  </header>
+
+  <div class="about-copy">
+    <p>These are the Seven Rila Lakes. They sit in a glacial cirque in the mountains of southwestern Bulgaria, each one named for its shape: the Eye, the Kidney, the Twin, the Tear. Water falls from the highest down through all seven and leaves as a river. I am Bulgarian, and I wanted the first thing on my site to be a real place rather than a logo.</p>
+
+    <p>I built it as rooms instead of a page you scroll because I wanted somewhere you enter rather than skim. Each lake holds a different part of how I spend my attention: what I read, what I write, the lines I keep, the things I am making. You have to look to find them, which is the point. The site rewards the same thing I try to.</p>
+
+    <p>I read almost entirely Slavic literature and I cannot fully account for it. Dostoevsky mostly, and then outward from him to Tolstoy, Gogol, Pushkin, and Lermontov. I keep meaning to broaden and I keep not doing it.</p>
+
+    <p>The title, Капка по капка, вир става, is a Bulgarian proverb: drop by drop, a pool forms. It is the most honest thing I know about how anything worth doing actually happens. There is a Bulgarian folk song aboard the Voyager Golden Record, drifting past the edge of the solar system, further than any other Bulgarian voice has ever traveled. Drop by drop, all the way out there.</p>
+  </div>
+
+  <footer class="note" style="margin-top:3.5rem">
+    <p class="colophon">
+      <span class="season-note"></span>
+      <span class="colophon-right">
+        <span class="email">cg5336@princeton.edu</span>
+        <a href="https://www.linkedin.com/in/christian-gougov-64944630a/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/cgougov/christiangougov.com" target="_blank" rel="noopener noreferrer">source</a>
+        <button id="theme-toggle" type="button">light</button>
+      </span>
+    </p>
+  </footer>
+
+</main>
+
+<script src="data/site.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORE = 'theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  function sync() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; }
+  sync();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(STORE, next); } catch (e) {}
+    sync();
+  });
+
+  var words = ['зима', 'зима', 'зима', 'пролет', 'пролет', 'лято', 'лято', 'лято', 'есен', 'есен', 'есен', 'зима'];
+  document.querySelector('.season-note').textContent =
+    words[new Date().getMonth()] + '  ·  ' + new Date().toLocaleDateString('en-GB', { month: 'long' });
+})();
+</script>
+</body>
+</html>

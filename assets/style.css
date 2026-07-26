@@ -356,6 +356,11 @@ button.strip-item {
   margin: 0.85rem 0 0;
 }
 
+/* ---------- about page ---------- */
+
+.about-copy { max-width: 38rem; }
+.about-copy p { font-size: 1rem; line-height: 1.75; margin: 0 0 1.6rem; }
+
 /* ---------- focus and motion ---------- */
 
 a:focus-visible, button:focus-visible {
