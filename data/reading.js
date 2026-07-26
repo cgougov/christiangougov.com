@@ -3,7 +3,7 @@
 
    status: "reading" | "read" | "want"
    rating: out of 10, omit for anything not finished
-   essay:  optional. Links a book to a piece on the Work shelf.
+   essay:  optional. Links a book to a piece on the Writing shelf.
    --------------------------------------------------------------- */
 
 window.SITE = window.SITE || {};
@@ -74,7 +74,7 @@ window.SITE.READING = [
     status: "read",
     rating: 8,
     note: "A peasant girl is abandoned by a nobleman and drowns herself. The book that made Russian feeling legitimate.",
-    essay: "work.html"
+    essay: "writing.html"
   },
   {
     title: "Dr. Jekyll and Mr. Hyde",

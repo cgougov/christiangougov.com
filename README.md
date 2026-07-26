@@ -11,25 +11,25 @@ A personal homepage. The Seven Rila Lakes, drawn in pixels, used as navigation.
 | File | What it is | Edit it? |
 |---|---|---|
 | `index.html` | Header text and the footnote | When your role changes |
-| `work.html` | The Work page shell | Rarely |
+| `writing.html` | The Writing page shell | Rarely |
 | `reading.html` | The Reading page shell | Rarely |
 | `marginalia.html` | The Marginalia page shell | Rarely |
 | `data/site.js` | Lake links and state | When a section changes |
 | `data/marginalia.js` | Quotes, newest first | **When adding a quote** |
 | `data/reading.js` | Reading list and ratings | **When updating books** |
-| `data/works.js` | Work shelf entries | **When adding work** |
+| `data/writings.js` | Writing shelf entries | **When adding writing** |
 | `assets/style.css` | Palette, type, layout | Rarely |
 | `assets/rila.js` | Lake geometry, seasons, rendering | Rarely |
 
 ## Running it
 
 Run the folder with Live Server in VS Code. There is no build step, npm, or
-framework. The Work page needs a local server to render PDF previews.
+framework. The Writing page needs a local server to render PDF previews.
 
 ## Page order
 
 Everything above the fold on a laptop: name, what you do, the painting, the
-proverb as its caption, the seven lakes, then Work / LinkedIn / GitHub.
+proverb as its caption and the seven lakes.
 Последната капка and the footnote sit below.
 
 That order is the argument. Who I am, what I am made of, where to find me.
@@ -49,16 +49,16 @@ Add a quote to the top of the array in `data/marginalia.js`:
 The first entry appears automatically on the homepage as the latest drop. The
 date is visible on purpose. It is a staleness detector pointed at you.
 
-## Adding a piece to Work
+## Adding a piece to Writing
 
-Work pieces are PDFs hosted on your own domain, not links to Google Docs. A
-Docs link reads as a draft. `christiangougov.com/work/secondaries.pdf` reads as
+Writing pieces are PDFs hosted on your own domain, not links to Google Docs. A
+Docs link reads as a draft. `christiangougov.com/writing/secondaries.pdf` reads as
 published, and it survives you changing Google accounts.
 
 1. Export the piece from Docs or Word as a PDF.
-2. Save it into the `work/` folder in this repo. Lowercase, hyphens, no spaces:
-   `work/gp-led-secondaries.pdf`
-3. Add an entry to `WORKS` in `data/works.js`:
+2. Save it into the `writing/` folder in this repo. Lowercase, hyphens, no spaces:
+   `writing/gp-led-secondaries.pdf`
+3. Add an entry to `WRITINGS` in `data/writings.js`:
 
 ```js
 {
@@ -66,7 +66,7 @@ published, and it survives you changing Google accounts.
   blurb: "One sentence on what it argues.",
   kind: "Memo",          // Memo, Analysis, Essay, whatever fits
   date: "2026-06",
-  file: "work/gp-led-secondaries.pdf"
+  file: "writing/gp-led-secondaries.pdf"
 }
 ```
 
@@ -75,7 +75,7 @@ Page one renders as the thumbnail automatically. You never export an image.
 If you want to link something you can't host, use `url:` instead of `file:` and
 the card falls back to a plain tile with no preview.
 
-**The previews need a server.** Double-clicking `work.html` from Finder opens it
+**The previews need a server.** Double-clicking `writing.html` from Finder opens it
 over `file://`, where the browser blocks the PDF read and you get plain tiles.
 Use Live Server in VS Code, or check it on the deployed site. This is a browser
 security rule, not a bug in the page.
@@ -166,7 +166,7 @@ waiting period.
 ## Before you publish
 
 - [ ] Check every live lake destination
-- [ ] Check the Work PDFs and Reading essay links
+- [ ] Check the Writing PDFs and Reading essay links
 - [ ] Check the altitudes
 - [ ] Look at it on a phone
 

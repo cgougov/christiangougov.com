@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work &middot; Christian Gougov</title>
+<title>Writing &middot; Christian Gougov</title>
 <meta name="description" content="Stuff I wrote">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 
   <header class="work-head">
     <a class="back" href="index.html">&larr; back</a>
-    <h1>Work</h1>
+    <h1>Writing</h1>
     <p>Stuff I wrote</p>
   </header>
 
@@ -38,7 +38,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="data/site.js"></script>
-<script src="data/works.js"></script>
+<script src="data/writings.js"></script>
 <script>
 (function () {
   'use strict';
@@ -58,7 +58,7 @@
   });
 
   /* ----- the shelf ----- */
-  var raw = (window.SITE && window.SITE.WORKS) || [];
+  var raw = (window.SITE && window.SITE.WRITINGS) || [];
   var shelf = document.getElementById('shelf');
 
   /* An entry can be a full object, or just a path string. A bare string
