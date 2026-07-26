@@ -9,6 +9,7 @@
   --rule:      #262A24;
   --lit:       #1D211B;
   --red:       #C4564C;
+  --bird:      #B78A4A;
 }
 
 :root[data-theme="light"] {
@@ -19,6 +20,7 @@
   --rule:      #DFDDD5;
   --lit:       #EFEDE6;
   --red:       #B33A34;
+  --bird:      #80602F;
 }
 
 :root {
@@ -125,7 +127,7 @@ body {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
-  margin: 1.35rem 0 0;
+  margin: 1.35rem -1.5rem 0;
 }
 
 .strip-item {
@@ -168,7 +170,7 @@ button.strip-item {
   left: 0;
   width: 20px;
   height: 14px;
-  color: var(--red);
+  color: var(--bird);
   pointer-events: none;
   opacity: 0.9;
   will-change: transform;
@@ -409,7 +411,18 @@ a:focus-visible, button:focus-visible {
   .page { padding: 2.25rem 1.25rem 3rem; }
   .proverb { font-size: 1.05rem; }
   .identity { font-size: 0.85rem; }
-  .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .strip {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px 0;
+    margin: 1.35rem 0 0;
+  }
+  .strip-item:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+  .strip-item:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; }
+  .strip-item:nth-child(3) { grid-column: 5 / span 2; grid-row: 1; }
+  .strip-item:nth-child(4) { grid-column: 7 / span 2; grid-row: 1; }
+  .strip-item:nth-child(5) { grid-column: 2 / span 2; grid-row: 2; }
+  .strip-item:nth-child(6) { grid-column: 4 / span 2; grid-row: 2; }
+  .strip-item:nth-child(7) { grid-column: 6 / span 2; grid-row: 2; }
   .work-grid { grid-template-columns: 1fr; gap: 2rem; }
   .page-wide { max-width: none; }
   #rila { cursor: pointer; }

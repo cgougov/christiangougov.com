@@ -545,8 +545,11 @@
     strip.appendChild(bird);
 
     var current = liveItems[0];
+    var previous = null;
+    var recent = [current];
     var restTimer = null;
     var flightFrame = null;
+    var visitorActive = false;
     var BIRD_W = 20, BIRD_H = 14;
 
     function perch(item) {
@@ -567,23 +570,56 @@
 
     function chooseNext() {
       if (liveItems.length < 2) return current;
-      var next = current;
-      while (next === current) next = liveItems[Math.floor(Math.random() * liveItems.length)];
-      return next;
+
+      var width = strip.getBoundingClientRect().width;
+      var origin = perch(current);
+      var available = liveItems.filter(function (item) {
+        return item !== current && item !== previous;
+      });
+      if (!available.length) {
+        available = liveItems.filter(function (item) { return item !== current; });
+      }
+
+      var roll = Math.random();
+      var candidates = available.filter(function (item) {
+        var point = perch(item);
+        var distance = Math.sqrt(
+          Math.pow(point.x - origin.x, 2) + Math.pow(point.y - origin.y, 2)
+        );
+        if (roll < 0.65) return distance <= width * 0.25;
+        if (roll < 0.9) return distance > width * 0.25 && distance <= width * 0.55;
+        return distance > width * 0.55;
+      });
+      if (!candidates.length) candidates = available;
+
+      var unvisited = candidates.filter(function (item) {
+        return recent.indexOf(item) < 0;
+      });
+      if (unvisited.length) candidates = unvisited;
+
+      return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
     function scheduleFlight() {
-      var shortRest = Math.random() < 0.3;
-      var delay = shortRest
-        ? 3000 + Math.random() * 2000
-        : 7000 + Math.random() * 5000;
+      if (visitorActive) return;
+
+      var roll = Math.random();
+      var delay;
+      if (roll < 0.3) delay = 3000 + Math.random() * 1000;
+      else if (roll < 0.85) delay = 4000 + Math.random() * 2000;
+      else delay = 6000 + Math.random() * 2000;
+
       restTimer = setTimeout(function () {
+        restTimer = null;
         flyTo(chooseNext());
       }, delay);
     }
 
     function land(item) {
+      previous = current;
       current = item;
+      recent.push(item);
+      if (recent.length > 3) recent.shift();
       bird.classList.remove('is-flying', 'wing-up');
       current.classList.add('bird-perch');
       position(perch(current));
@@ -611,7 +647,8 @@
       var pathLength =
         Math.sqrt(Math.pow(control.x - start.x, 2) + Math.pow(control.y - start.y, 2)) +
         Math.sqrt(Math.pow(end.x - control.x, 2) + Math.pow(end.y - control.y, 2));
-      var duration = Math.max(1200, pathLength / 120 * 1000);
+      var speed = 120 * (0.95 + Math.random() * 0.1);
+      var duration = Math.max(1200, pathLength / speed * 1000);
 
       function frame(ts) {
         var t = Math.min((ts - began) / duration, 1);
@@ -634,6 +671,27 @@
 
       flightFrame = requestAnimationFrame(frame);
     }
+
+    function pauseForVisitor() {
+      visitorActive = true;
+      if (restTimer) clearTimeout(restTimer);
+      restTimer = null;
+    }
+
+    function resumeAfterVisitor() {
+      if (!visitorActive) return;
+      visitorActive = false;
+      if (!flightFrame && !restTimer) scheduleFlight();
+    }
+
+    strip.addEventListener('mouseenter', pauseForVisitor);
+    strip.addEventListener('mouseleave', resumeAfterVisitor);
+    strip.addEventListener('focusin', pauseForVisitor);
+    strip.addEventListener('focusout', function (event) {
+      if (!strip.contains(event.relatedTarget)) resumeAfterVisitor();
+    });
+    cv.addEventListener('mouseenter', pauseForVisitor);
+    cv.addEventListener('mouseleave', resumeAfterVisitor);
 
     requestAnimationFrame(function () {
       position(perch(current));
