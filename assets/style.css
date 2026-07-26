@@ -281,6 +281,64 @@ body {
 
 .work-empty { font-size: 0.9rem; color: var(--ink-soft); }
 
+/* ---------- reading page ---------- */
+
+.reading-group + .reading-group { margin-top: 3rem; }
+
+.reading-group h2 {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin: 0 0 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reading-entry {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0.65rem 0;
+}
+
+.reading-title { color: var(--ink); }
+.reading-author { color: var(--ink-soft); }
+
+.reading-rating,
+.reading-essay {
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  margin-left: 0.75rem;
+}
+
+.reading-rating { color: var(--ink-faint); }
+.reading-note { color: var(--ink-soft); margin-left: 0.75rem; }
+.reading-essay { color: var(--ink-faint); text-decoration: none; }
+.reading-essay:hover { color: var(--red); }
+
+/* ---------- marginalia page ---------- */
+
+.marginalia-entry { padding: 2.25rem 0; }
+.marginalia-entry:first-child { padding-top: 0; }
+.marginalia-entry + .marginalia-entry { border-top: 0.5px solid var(--rule); }
+
+.marginalia-entry blockquote {
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 38em;
+}
+
+.marginalia-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin: 0.85rem 0 0;
+}
+
 /* ---------- focus and motion ---------- */
 
 a:focus-visible, button:focus-visible {

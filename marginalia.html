@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalia &middot; Christian Gougov</title>
+<meta name="description" content="Lines worth keeping.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="page page-wide">
+
+  <header class="work-head">
+    <a class="back" href="index.html">&larr; back</a>
+    <h1>Marginalia</h1>
+    <p>Lines worth keeping.</p>
+  </header>
+
+  <div class="marginalia-list" id="marginalia-list"></div>
+
+  <footer class="note" style="margin-top:3.5rem">
+    <p class="colophon">
+      <span>Christian Gougov</span>
+      <span class="colophon-right">
+        <a href="https://github.com/cgougov">GitHub</a>
+        <button id="theme-toggle" type="button">light</button>
+      </span>
+    </p>
+  </footer>
+
+</main>
+
+<script src="data/site.js"></script>
+<script src="data/marginalia.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORE = 'theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  function sync() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; }
+  sync();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(STORE, next); } catch (e) {}
+    sync();
+  });
+
+  var entries = (window.SITE && window.SITE.MARGINALIA) || [];
+  var list = document.getElementById('marginalia-list');
+
+  entries.forEach(function (entry) {
+    var item = document.createElement('article');
+    item.className = 'marginalia-entry';
+
+    var quote = document.createElement('blockquote');
+    quote.textContent = entry.text;
+    item.appendChild(quote);
+
+    var meta = document.createElement('p');
+    meta.className = 'marginalia-meta';
+    var date = new Date(entry.date + 'T00:00:00');
+    meta.textContent = entry.source + '  ·  ' +
+      date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    item.appendChild(meta);
+
+    list.appendChild(item);
+  });
+})();
+</script>
+</body>
+</html>

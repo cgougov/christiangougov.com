@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading &middot; Christian Gougov</title>
+<meta name="description" content="Books I am reading, have read, and want to read.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<main class="page page-wide">
+
+  <header class="work-head">
+    <a class="back" href="index.html">&larr; back</a>
+    <h1>Reading</h1>
+    <p>Books in progress, finished, and waiting.</p>
+  </header>
+
+  <div class="reading-list" id="reading-list"></div>
+
+  <footer class="note" style="margin-top:3.5rem">
+    <p class="colophon">
+      <span>Christian Gougov</span>
+      <span class="colophon-right">
+        <a href="https://github.com/cgougov">GitHub</a>
+        <button id="theme-toggle" type="button">light</button>
+      </span>
+    </p>
+  </footer>
+
+</main>
+
+<script src="data/site.js"></script>
+<script src="data/reading.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORE = 'theme';
+  var root = document.documentElement;
+  var btn = document.getElementById('theme-toggle');
+  try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  function sync() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; }
+  sync();
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(STORE, next); } catch (e) {}
+    sync();
+  });
+
+  var books = (window.SITE && window.SITE.READING) || [];
+  var list = document.getElementById('reading-list');
+  var groups = [
+    { status: 'reading', label: 'Currently reading' },
+    { status: 'read', label: 'Read' },
+    { status: 'want', label: 'Want to read' }
+  ];
+
+  groups.forEach(function (group) {
+    var entries = books.filter(function (book) { return book.status === group.status; });
+    if (!entries.length) return;
+
+    var section = document.createElement('section');
+    section.className = 'reading-group';
+
+    var heading = document.createElement('h2');
+    heading.textContent = group.label;
+    section.appendChild(heading);
+
+    entries.forEach(function (book) {
+      var entry = document.createElement('p');
+      entry.className = 'reading-entry';
+
+      var title = document.createElement('span');
+      title.className = 'reading-title';
+      title.textContent = book.title;
+      entry.appendChild(title);
+
+      var author = document.createElement('span');
+      author.className = 'reading-author';
+      author.textContent = ' — ' + book.author;
+      entry.appendChild(author);
+
+      if (book.rating !== undefined) {
+        var rating = document.createElement('span');
+        rating.className = 'reading-rating';
+        rating.textContent = book.rating + '/10';
+        entry.appendChild(rating);
+      }
+
+      if (book.note) {
+        var note = document.createElement('span');
+        note.className = 'reading-note';
+        note.textContent = book.note;
+        entry.appendChild(note);
+      }
+
+      if (book.essay) {
+        var essay = document.createElement('a');
+        essay.className = 'reading-essay';
+        essay.href = book.essay;
+        essay.textContent = 'essay ↗';
+        entry.appendChild(essay);
+      }
+
+      section.appendChild(entry);
+    });
+
+    list.appendChild(section);
+  });
+})();
+</script>
+</body>
+</html>
