@@ -331,13 +331,14 @@
     strip.appendChild(a); links.push(a);
   });
 
-  /* ----- latest drop ----- */
+  /* ----- latest drop: the newest marginalia entry ----- */
 
-  var drop = (window.SITE && window.SITE.LATEST_DROP) || null;
+  var marginalia = (window.SITE && window.SITE.MARGINALIA) || [];
+  var drop = marginalia[0] || null;
   if (drop) {
     var body = document.getElementById('drop-body');
     body.textContent = drop.text;
-    if (drop.type === 'quote') body.classList.add('quote');
+    body.classList.add('quote');
     document.getElementById('drop-source').textContent = drop.source;
     var dt = new Date(drop.date + 'T00:00:00');
     document.getElementById('drop-gloss').textContent =
