@@ -9,7 +9,12 @@ window.SITE = window.SITE || {};
 /* The seven lakes, highest to lowest.
    live: false keeps the lake in the painting but not clickable. */
 window.SITE.LAKES = {
-  salzata:     { use: "now",        url: "", live: false },
+  salzata:     {
+    use: "building",
+    url: "https://github.com/cgougov",
+    target: "_blank",
+    live: true
+  },
   okoto:       { use: "writing",    url: "writing.html", live: true },
   babreka:     { use: "reading",    url: "reading.html", live: true },
   bliznaka:    { use: "marginalia", url: "marginalia.html", live: true },

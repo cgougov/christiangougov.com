@@ -83,14 +83,12 @@ security rule, not a bug in the page.
 
 ## Turning on a lake
 
-Six of the seven are live. To switch another on, give it a URL and set
-`live: true`. A lake that isn't live still appears in the painting, it just
-isn't clickable and reads muted in the strip. Don't switch one on until there
-is something behind it.
+All seven lakes are live. External destinations open in a new tab; Contact
+copies the email address.
 
 | id | Name | Meaning | Altitude | Holds |
 |---|---|---|---|---|
-| `salzata` | Сълзата | The Tear | 2,535 m | now |
+| `salzata` | Сълзата | The Tear | 2,535 m | building |
 | `okoto` | Окото | The Eye | 2,440 m | writing |
 | `babreka` | Бъбрекът | The Kidney | 2,282 m | reading |
 | `bliznaka` | Близнака | The Twin | 2,243 m | marginalia |

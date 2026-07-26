@@ -14,7 +14,7 @@ window.SITE = window.SITE || {};
 
 window.SITE.MARGINALIA = [
   {
-    text: "To live, only to live, in any way whatever, only to live.",
+    text: "Only to live, to live and live! Life, whatever it may be!",
     source: "Dostoevsky, Crime and Punishment",
     date: "2026-07-24"
   },
