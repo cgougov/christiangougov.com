@@ -29,8 +29,8 @@ window.SITE.MARGINALIA = [
     date: "2026-07-15"
   },
   {
-    text: "We are all cut from the same cloth as our masters; only the lining differs.",
-    source: "after Tolstoy, Master and Man",
+    text: "He always felt himself dependent on the Chief Master, who had sent him into this life, and he knew that when dying he would still be in that Master's power and would not be ill-used by Him.",
+    source: "Tolstoy, Master and Man, trans. Maude",
     date: "2026-07-10"
   },
   {
