@@ -268,7 +268,8 @@
         frame.data[idx + 2] = source[idx + 2]; frame.data[idx + 3] = 255;
       }
       ctx.putImageData(frame, 0, 0);
-      if (done < N) requestAnimationFrame(step); else paintAll();
+      if (done < N) requestAnimationFrame(step);
+      else { paintAll(); startAmbient(); }
     })();
   }
 
@@ -280,16 +281,136 @@
   var activeK = -1;
   var messageUntil = 0;
   var messageTimer = null;
+  var overPainting = false;
+  var ambientStarted = false;
+  var liveLakeIndexes = LAKES.map(function (lake, i) {
+    return cfg[lake.id] && cfg[lake.id].live ? i : -1;
+  }).filter(function (i) { return i >= 0; });
 
-  function highlight(k) {
-    paintAll();
-    if (k < 0) return;
+  function drawLakeGlow(k, alpha) {
     ctx.save();
-    ctx.globalAlpha = mode() === 'dark' ? 0.28 : 0.42;
+    ctx.globalAlpha = alpha;
     ctx.fillStyle = GLOW[mode()];
     var px = LAKES[k].px;
     for (var i = 0; i < px.length; i += 2) ctx.fillRect(px[i], px[i + 1], 1, 1);
     ctx.restore();
+  }
+
+  function lakeCentre(k) {
+    var poly = LAKES[k].scaled;
+    var total = poly.reduce(function (sum, point) {
+      sum.x += point[0]; sum.y += point[1]; return sum;
+    }, { x: 0, y: 0 });
+    return { x: total.x / poly.length, y: total.y / poly.length };
+  }
+
+  var birdAt = liveLakeIndexes[0];
+  var birdFrom = birdAt;
+  var birdTo = birdAt;
+  var birdMoveStart = 0;
+  var birdRestUntil = 0;
+  var birdPosition = lakeCentre(birdAt);
+
+  function chooseBirdDestination() {
+    if (liveLakeIndexes.length < 2) return birdAt;
+    var next = birdAt;
+    while (next === birdAt) {
+      next = liveLakeIndexes[Math.floor(Math.random() * liveLakeIndexes.length)];
+    }
+    return next;
+  }
+
+  function drawBird(ts) {
+    if (!birdRestUntil) birdRestUntil = ts + 3500;
+    if (!birdMoveStart && ts >= birdRestUntil) {
+      birdFrom = birdAt;
+      birdTo = chooseBirdDestination();
+      birdMoveStart = ts;
+    }
+
+    if (birdMoveStart) {
+      var progress = Math.min((ts - birdMoveStart) / 1200, 1);
+      var from = lakeCentre(birdFrom), to = lakeCentre(birdTo);
+      birdPosition.x = from.x + (to.x - from.x) * progress;
+      birdPosition.y = from.y + (to.y - from.y) * progress - Math.sin(progress * Math.PI) * 7;
+      if (progress >= 1) {
+        birdAt = birdTo;
+        birdMoveStart = 0;
+        birdRestUntil = ts + 3500 + Math.random() * 3000;
+      }
+    }
+
+    var x = Math.round(birdPosition.x), y = Math.round(birdPosition.y);
+    ctx.save();
+    ctx.fillStyle = mode() === 'dark' ? '#E7E4DA' : '#14201B';
+    ctx.globalAlpha = 0.78;
+    ctx.fillRect(x, y, 1, 1);
+    ctx.fillRect(x - 1, y - 1, 1, 1);
+    ctx.fillRect(x + 1, y - 1, 1, 1);
+    ctx.restore();
+  }
+
+  var nextStarAt = 0;
+  var starStart = 0;
+
+  function scheduleStar(ts) {
+    nextStarAt = ts + 90000 + Math.random() * 60000;
+  }
+
+  function drawStar(ts) {
+    if (!nextStarAt) scheduleStar(ts);
+    if (!starStart && ts >= nextStarAt) {
+      if (mode() === 'dark') starStart = ts;
+      else scheduleStar(ts);
+    }
+    if (!starStart) return;
+
+    var progress = (ts - starStart) / 900;
+    if (progress >= 1) {
+      starStart = 0;
+      scheduleStar(ts);
+      return;
+    }
+    if (mode() !== 'dark') return;
+
+    var x = 18 + progress * 118;
+    var y = 9 + progress * 15;
+    ctx.save();
+    ctx.fillStyle = '#E7E4DA';
+    for (var i = 0; i < 6; i++) {
+      ctx.globalAlpha = (1 - i / 6) * (1 - progress) * 0.8;
+      ctx.fillRect(Math.round(x - i * 2), Math.round(y - i), 1, 1);
+    }
+    ctx.restore();
+  }
+
+  function drawAmbientFrame(ts) {
+    paintAll();
+    if (overPainting) {
+      var pulse = 0.035 + (Math.sin(ts / 850) + 1) * 0.018;
+      liveLakeIndexes.forEach(function (k) { drawLakeGlow(k, pulse); });
+    }
+    if (activeK >= 0) drawLakeGlow(activeK, mode() === 'dark' ? 0.28 : 0.42);
+    drawBird(ts);
+    drawStar(ts);
+  }
+
+  function startAmbient() {
+    if (reduced || ambientStarted) return;
+    ambientStarted = true;
+    (function ambient(ts) {
+      drawAmbientFrame(ts);
+      requestAnimationFrame(ambient);
+    })(performance.now());
+  }
+
+  function highlight(k) {
+    if (!reduced && ambientStarted) {
+      drawAmbientFrame(performance.now());
+      return;
+    }
+    paintAll();
+    if (k >= 0) drawLakeGlow(k, mode() === 'dark' ? 0.28 : 0.42);
   }
 
   function show(k) {
@@ -360,8 +481,9 @@
     return lakeAt[y * GRID_W + x];
   }
 
+  cv.addEventListener('mouseenter', function () { overPainting = true; });
   cv.addEventListener('mousemove', function (e) { show(cellFrom(e)); });
-  cv.addEventListener('mouseleave', function () { show(-1); });
+  cv.addEventListener('mouseleave', function () { overPainting = false; show(-1); });
   cv.addEventListener('click', function (e) {
     var k = cellFrom(e);
     if (k < 0) return;
