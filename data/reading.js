@@ -24,14 +24,14 @@ window.SITE.READING = [
     author: "Leo Tolstoy",
     status: "read",
     rating: 9,
-    note: "The whole of late Tolstoy in thirty pages: a selfish man caught in a blizzard decides, almost too late to matter, to be good, and it matters."
+    note: "A selfish man caught in a blizzard decides to be good, and Tolstoy makes those thirty pages as beautiful as anything he wrote at length."
   },
   {
     title: "Crime and Punishment",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 9,
-    note: "He builds an airtight argument that some men are permitted to kill and then spends five hundred pages watching his own body refuse to believe it."
+    note: "Raskolnikov builds an airtight argument that some men are permitted to kill and then spends five hundred pages watching his own body refuse to believe it."
   },
   {
     title: "The Dream of a Ridiculous Man",
@@ -45,35 +45,35 @@ window.SITE.READING = [
     author: "Albert Camus",
     status: "read",
     rating: 8.5,
-    note: "The famous coldness took me a second reading to stop fighting, and once I did I understood he is condemned less for the killing than for refusing to fake the grief everyone expects."
+    note: "My first real exposure to absurdism, and the unsettling thing is how much of Meursault people tend to recognize in themselves."
   },
   {
     title: "Memoirs from the House of the Dead",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 8.5,
-    note: "He turned his four years in a Siberian prison camp into something closer to patient anthropology than complaint, and you can feel him assembling the ideas about suffering the later novels are built on."
+    note: "Drawn from his own four years in a Siberian camp, and what stayed with me is how the prisoners found pride in their labor, how building something kept them human."
   },
   {
     title: "The Overcoat",
     author: "Nikolai Gogol",
     status: "read",
     rating: 8,
-    note: "A downtrodden clerk is briefly made whole by a new coat and destroyed by its loss, and the whole tradition of Russian sympathy for the small man seems to start right here."
+    note: "A deeply sad story that somehow keeps making you laugh, and only afterward do you feel strange about having laughed."
   },
   {
     title: "The Little Tragedies",
     author: "Alexander Pushkin",
     status: "read",
     rating: 8,
-    note: "Pushkin can take a passion as large as greed or envy and exhaust it inside a single scene, which is far harder than the ease of it makes it look."
+    note: "Pushkin can take a passion as large as greed or envy and exhaust it inside a single scene."
   },
   {
     title: "Poor Liza",
     author: "Nikolai Karamzin",
     status: "read",
     rating: 8,
-    note: "The doomed romance matters less than what surrounds it, since Karamzin is really writing about how people color the world to match their feelings and then reach for God or love to explain what they cannot account for.",
+    note: "Karamzin is really writing about how people color the world to match their feelings and then reach for God or love to explain what they cannot account for.",
     essay: "writing.html"
   },
   {
@@ -81,7 +81,7 @@ window.SITE.READING = [
     author: "Robert Louis Stevenson",
     status: "read",
     rating: 7.8,
-    note: "Everyone already knows the twist, which is exactly why the book is better than its reputation, because it is really about how much a respectable man enjoys the license to stop being one."
+    note: "The horror isn't that a good man is infected by evil, it's that a respectable one discovers how much he enjoys permission to stop being good."
   },
   {
     title: "Nevsky Prospekt, The Nose, Diary of a Madman",
@@ -95,7 +95,7 @@ window.SITE.READING = [
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 7.5,
-    note: "The novel breaks off mid-sentence where the police arrested its author, and even in that fragment you can see the whole later Dostoevsky forming in the childhood wounds and dependencies."
+    note: "An early, unfinished novel, but the intensity of the child's attachments, obsessive and a little frightening, is already unmistakably Dostoevskian."
   },
   {
     title: "Notes from Underground",
@@ -109,14 +109,14 @@ window.SITE.READING = [
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 7,
-    note: "The idea of being quietly replaced by a smoother, crueler version of yourself is sharper than the early Gogol-imitating execution that carries it here."
+    note: "The absurdity almost plays as comedy until you realize you're watching a man's mind come apart."
   },
   {
     title: "Eugene Onegin",
     author: "Alexander Pushkin",
     status: "read",
     rating: 7,
-    note: "The verse is supposed to be untranslatable and I read it anyway, and Onegin wanting Tatyana only once she is safely unavailable is the most honest thing in him."
+    note: "Onegin wanting Tatyana only once she is safely unavailable is the most honest thing in him."
   },
   {
     title: "The Captain's Daughter",
@@ -130,14 +130,14 @@ window.SITE.READING = [
     author: "Alexander Pushkin",
     status: "read",
     rating: 7,
-    note: "Pushkin sets up every genre expectation and then declines, with a straight face, to pay any of them off, and the stories are much slyer than their plainness lets on."
+    note: "My favorite was The Shot, a story about a revenge held in reserve for years, and an ending that pays off every page of the wait."
   },
   {
     title: "The Gypsies",
     author: "Alexander Pushkin",
     status: "read",
     rating: 6.7,
-    note: "A man flees civilization for a freer life and carries its ugliest instinct, jealousy, along with him, which the poem understands even when its hero does not."
+    note: "A man flees civilization for a freer life and carries its ugliest instinct, jealousy, along with him."
   },
   {
     title: "Heart of Darkness",
@@ -165,7 +165,7 @@ window.SITE.READING = [
     author: "Charlotte Brontë",
     status: "read",
     rating: 7.5,
-    note: "Jane's refusal to compromise herself is genuinely bracing even when it costs her everything, and it survives the creaky Gothic contraptions Bronte keeps building around it."
+    note: "Jane's refusal to compromise herself is genuinely bracing even when it costs her everything, and it survives the creaky Gothic contraptions Brontë keeps building around it."
   },
 
   /* ---- want to read ---- */
