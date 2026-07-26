@@ -313,7 +313,7 @@
     if (k < 0) return;
     var c = cfg[LAKES[k].id] || {};
     if (c.live && c.url) {
-      if (c.target === '_blank') window.open(c.url, '_blank', 'noopener');
+      if (c.target === '_blank') window.open(c.url, '_blank', 'noopener,noreferrer');
       else window.location.href = c.url;
     }
   });
@@ -327,7 +327,7 @@
     a.href = (c.live && c.url) ? c.url : '#geography';
     if (c.target === '_blank') {
       a.target = '_blank';
-      a.rel = 'noopener';
+      a.rel = 'noopener noreferrer';
     }
     if (!c.live) a.classList.add('dim');
     a.innerHTML = '<span class="bg">' + l.bg + '</span><span class="use">' + (c.use || '') + '</span>';
