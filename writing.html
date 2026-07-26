@@ -28,7 +28,10 @@
     <p class="colophon">
       <span>Christian Gougov</span>
       <span class="colophon-right">
+        <span class="email">cg5336@princeton.edu</span>
+        <a href="https://www.linkedin.com/in/christian-gougov-64944630a/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/cgougov" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/cgougov/christiangougov.com" target="_blank" rel="noopener noreferrer">source</a>
         <button id="theme-toggle" type="button">light</button>
       </span>
     </p>
@@ -107,7 +110,7 @@
     card.className = 'card';
     card.href = href;
     if (w.file) card.target = '_blank';
-    card.setAttribute('rel', 'noopener');
+    card.setAttribute('rel', 'noopener noreferrer');
 
     var meta = [w.kind, w.date].filter(Boolean).join('  \u00b7  ');
 

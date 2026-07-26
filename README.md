@@ -28,8 +28,8 @@ framework. The Writing page needs a local server to render PDF previews.
 
 ## Page order
 
-Everything above the fold on a laptop: name, what you do, the painting, the
-proverb as its caption and the seven lakes.
+Everything above the fold on a laptop: name, what you do, the Writing link,
+the painting, the proverb as its caption, and the seven-lake silhouette strip.
 Последната капка and the footnote sit below.
 
 That order is the argument. Who I am, what I am made of, where to find me.
@@ -93,7 +93,7 @@ is something behind it.
 | `okoto` | Окото | The Eye | 2,440 m | reading |
 | `babreka` | Бъбрекът | The Kidney | 2,282 m | marginalia |
 | `bliznaka` | Близнака | The Twin | 2,243 m | meet |
-| `trilistnika` | Трилистника | The Trefoil | 2,216 m | writing |
+| `trilistnika` | Трилистника | The Trefoil | 2,216 m | poetry |
 | `ribnoto` | Рибното | The Fish | 2,184 m | building |
 | `dolnoto` | Долното | The Lower | 2,095 m | contact |
 
@@ -175,8 +175,8 @@ waiting period.
 Red appears once, on hover and focus. Don't add more.
 
 The footnote sits at the bottom on purpose. Someone arriving sees a picture, a
-proverb, and seven Cyrillic words. Someone who stays gets told what they are
-looking at. Moving the explanation to the top would flatten the thing that makes
-the page worth looking at.
+proverb, and seven lake silhouettes. The Bulgarian names appear in the readout
+when someone explores them. Someone who stays gets told what they are looking
+at.
 
 The name toggles between Christian Gougov and Христиан Гугов on click.
