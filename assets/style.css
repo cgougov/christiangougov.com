@@ -138,23 +138,30 @@ body {
   margin: 1.35rem 0 0;
 }
 
-.strip a {
-  display: block;
-  padding: 9px 2px;
+.strip-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 2px;
   text-align: center;
   text-decoration: none;
   border-radius: 3px;
+  color: var(--ink);
   transition: background 120ms ease;
 }
 
-.strip a:hover,
-.strip a:focus-visible,
-.strip a.lit { background: var(--lit); }
+.strip-item:hover,
+.strip-item:focus-visible,
+.strip-item.lit { background: var(--lit); }
 
-.strip .bg { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink); }
-.strip .use { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
-.strip a.dim { cursor: default; }
-.strip a.dim .bg { color: var(--ink-faint); }
+.lake-mark { display: block; width: 34px; height: 24px; overflow: visible; }
+.lake-mark polygon { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.strip .use,
+.strip .soon { display: block; font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+.strip .use { color: currentColor; margin-top: 5px; }
+.strip .soon { color: var(--ink-faint); margin-top: 2px; }
+.strip-item.dim { color: var(--ink-faint); cursor: default; }
 
 /* ---------- latest drop ---------- */
 

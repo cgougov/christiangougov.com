@@ -295,7 +295,7 @@
     if (k < 0) { readout.textContent = 'Seven lakes. Hover one.'; return; }
     var l = LAKES[k], c = cfg[l.id] || {};
     readout.innerHTML = '<span class="live">' + l.bg + '</span>  \u00b7  ' + l.en +
-      '  \u00b7  ' + l.alt + ' m  \u00b7  ' + (c.use || '');
+      '  \u00b7  ' + l.alt.toLocaleString('en-US') + ' m  \u00b7  ' + (c.use || '');
   }
 
   function cellFrom(ev) {
@@ -321,21 +321,68 @@
   /* ----- the strip ----- */
 
   var strip = document.getElementById('strip');
+
+  function silhouette(lake) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var W = 34, H = 24, PAD = 1.5;
+    var xs = lake.poly.map(function (p) { return p[0]; });
+    var ys = lake.poly.map(function (p) { return p[1]; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var scale = Math.min((W - PAD * 2) / (maxX - minX), (H - PAD * 2) / (maxY - minY));
+    var usedW = (maxX - minX) * scale, usedH = (maxY - minY) * scale;
+    var offsetX = (W - usedW) / 2, offsetY = (H - usedH) / 2;
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'lake-mark');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('aria-hidden', 'true');
+
+    var polygon = document.createElementNS(NS, 'polygon');
+    polygon.setAttribute('points', lake.poly.map(function (p) {
+      return ((p[0] - minX) * scale + offsetX).toFixed(2) + ',' +
+        ((p[1] - minY) * scale + offsetY).toFixed(2);
+    }).join(' '));
+    svg.appendChild(polygon);
+    return svg;
+  }
+
   LAKES.forEach(function (l, i) {
     var c = cfg[l.id] || {};
-    var a = document.createElement('a');
-    a.href = (c.live && c.url) ? c.url : '#geography';
-    if (c.target === '_blank') {
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+    var item = document.createElement(c.live ? 'a' : 'span');
+    item.className = 'strip-item';
+    item.setAttribute('aria-label', l.bg + ', ' + l.en + ', ' + (c.use || ''));
+
+    if (c.live) {
+      item.href = c.url || '#';
+      if (c.target === '_blank') {
+        item.target = '_blank';
+        item.rel = 'noopener noreferrer';
+      }
+    } else {
+      item.classList.add('dim');
+      item.tabIndex = 0;
     }
-    if (!c.live) a.classList.add('dim');
-    a.innerHTML = '<span class="bg">' + l.bg + '</span><span class="use">' + (c.use || '') + '</span>';
-    a.addEventListener('mouseenter', function () { show(i); });
-    a.addEventListener('mouseleave', function () { show(-1); });
-    a.addEventListener('focus', function () { show(i); });
-    a.addEventListener('blur', function () { show(-1); });
-    strip.appendChild(a); links.push(a);
+
+    item.appendChild(silhouette(l));
+
+    var use = document.createElement('span');
+    use.className = 'use';
+    use.textContent = c.use || '';
+    item.appendChild(use);
+
+    if (!c.live) {
+      var soon = document.createElement('span');
+      soon.className = 'soon';
+      soon.textContent = 'soon';
+      item.appendChild(soon);
+    }
+
+    item.addEventListener('mouseenter', function () { show(i); });
+    item.addEventListener('mouseleave', function () { show(-1); });
+    item.addEventListener('focus', function () { show(i); });
+    item.addEventListener('blur', function () { show(-1); });
+    strip.appendChild(item); links.push(item);
   });
 
   /* ----- latest drop: the newest marginalia entry ----- */
