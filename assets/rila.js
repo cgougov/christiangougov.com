@@ -279,7 +279,9 @@
   var messageUntil = 0;
   var messageTimer = null;
   var overPainting = false;
-  var ambientStarted = false;
+  var glowFrame = null;
+  var starTimer = null;
+  var starFrame = null;
   var liveLakeIndexes = LAKES.map(function (lake, i) {
     return cfg[lake.id] && cfg[lake.id].live ? i : -1;
   }).filter(function (i) { return i >= 0; });
@@ -293,29 +295,10 @@
     ctx.restore();
   }
 
-  var nextStarAt = 0;
   var starStart = 0;
 
-  function scheduleStar(ts) {
-    nextStarAt = ts + 90000 + Math.random() * 60000;
-  }
-
   function drawStar(ts) {
-    if (!nextStarAt) scheduleStar(ts);
-    if (!starStart && ts >= nextStarAt) {
-      if (mode() === 'dark') starStart = ts;
-      else scheduleStar(ts);
-    }
-    if (!starStart) return;
-
     var progress = (ts - starStart) / 900;
-    if (progress >= 1) {
-      starStart = 0;
-      scheduleStar(ts);
-      return;
-    }
-    if (mode() !== 'dark') return;
-
     var x = 18 + progress * 118;
     var y = 9 + progress * 15;
     ctx.save();
@@ -327,32 +310,69 @@
     ctx.restore();
   }
 
-  function drawAmbientFrame(ts) {
+  function drawInteractiveFrame(ts, withPulse) {
     paintAll();
-    if (overPainting) {
-      var pulse = 0.035 + (Math.sin(ts / 850) + 1) * 0.018;
-      liveLakeIndexes.forEach(function (k) { drawLakeGlow(k, pulse); });
+    if (withPulse) {
+      var alpha = 0.035 + (Math.sin(ts / 850) + 1) * 0.018;
+      liveLakeIndexes.forEach(function (k) { drawLakeGlow(k, alpha); });
     }
     if (activeK >= 0) drawLakeGlow(activeK, mode() === 'dark' ? 0.28 : 0.42);
-    drawStar(ts);
+  }
+
+  function startGlow() {
+    if (reduced || glowFrame || starFrame || !overPainting) return;
+
+    function glow(ts) {
+      drawInteractiveFrame(ts, true);
+      if (overPainting) glowFrame = requestAnimationFrame(glow);
+      else glowFrame = null;
+    }
+
+    glowFrame = requestAnimationFrame(glow);
+  }
+
+  function stopGlow() {
+    if (glowFrame) cancelAnimationFrame(glowFrame);
+    glowFrame = null;
+    drawInteractiveFrame(performance.now(), false);
+  }
+
+  function scheduleStar() {
+    if (reduced || starTimer || starFrame || document.hidden) return;
+    starTimer = setTimeout(function () {
+      starTimer = null;
+      if (mode() !== 'dark' || document.hidden || overPainting) {
+        scheduleStar();
+        return;
+      }
+
+      starStart = performance.now();
+      function star(ts) {
+        var progress = (ts - starStart) / 900;
+        if (progress >= 1) {
+          starFrame = null;
+          starStart = 0;
+          drawInteractiveFrame(ts, overPainting);
+          if (overPainting) startGlow();
+          scheduleStar();
+          return;
+        }
+
+        drawInteractiveFrame(ts, overPainting);
+        drawStar(ts);
+        starFrame = requestAnimationFrame(star);
+      }
+      starFrame = requestAnimationFrame(star);
+    }, 90000 + Math.random() * 60000);
   }
 
   function startAmbient() {
-    if (reduced || ambientStarted) return;
-    ambientStarted = true;
-    (function ambient(ts) {
-      drawAmbientFrame(ts);
-      requestAnimationFrame(ambient);
-    })(performance.now());
+    scheduleStar();
   }
 
   function highlight(k) {
-    if (!reduced && ambientStarted) {
-      drawAmbientFrame(performance.now());
-      return;
-    }
-    paintAll();
-    if (k >= 0) drawLakeGlow(k, mode() === 'dark' ? 0.28 : 0.42);
+    if (glowFrame || starFrame) return;
+    drawInteractiveFrame(performance.now(), false);
   }
 
   function show(k) {
@@ -424,13 +444,37 @@
     return lakeAt[y * GRID_W + x];
   }
 
-  cv.addEventListener('mouseenter', function () { overPainting = true; });
+  cv.addEventListener('mouseenter', function () {
+    overPainting = true;
+    startGlow();
+  });
   cv.addEventListener('mousemove', function (e) { show(cellFrom(e)); });
-  cv.addEventListener('mouseleave', function () { overPainting = false; show(-1); });
+  cv.addEventListener('mouseleave', function () {
+    overPainting = false;
+    show(-1);
+    stopGlow();
+  });
   cv.addEventListener('click', function (e) {
     var k = cellFrom(e);
     if (k < 0) return;
     activate(k);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (glowFrame) cancelAnimationFrame(glowFrame);
+      if (starFrame) cancelAnimationFrame(starFrame);
+      if (starTimer) clearTimeout(starTimer);
+      glowFrame = null;
+      starFrame = null;
+      starTimer = null;
+      starStart = 0;
+      return;
+    }
+
+    drawInteractiveFrame(performance.now(), false);
+    if (overPainting) startGlow();
+    scheduleStar();
   });
 
   /* ----- the strip ----- */
