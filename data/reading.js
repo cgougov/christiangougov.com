@@ -3,7 +3,7 @@
 
    status: "reading" | "read" | "want"
    rating: out of 10, omit for anything not finished
-   essay:  optional. Links a book to a piece on the Writing shelf.
+   essay:  optional. Links a book to a piece on the Work shelf.
    --------------------------------------------------------------- */
 
 window.SITE = window.SITE || {};
@@ -24,148 +24,148 @@ window.SITE.READING = [
     author: "Leo Tolstoy",
     status: "read",
     rating: 9,
-    note: "A landowner and his servant are lost in a blizzard. One of them decides, very late, to be good."
+    note: "The whole of late Tolstoy in thirty pages: a selfish man caught in a blizzard decides, almost too late to matter, to be good, and it matters."
   },
   {
     title: "Crime and Punishment",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 9,
-    note: "A student murders a pawnbroker to prove he stands outside moral law, then cannot live inside the proof."
+    note: "He builds an airtight argument that some men are permitted to kill and then spends five hundred pages watching his own body refuse to believe it."
   },
   {
     title: "The Dream of a Ridiculous Man",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 8.8,
-    note: "A suicidal man dreams a perfect world, corrupts it simply by arriving, and wakes believing love could redeem it."
+    note: "A man certain that nothing matters dreams a perfect world he corrupts simply by entering it, and wakes convinced that active love could still redeem everything."
   },
   {
     title: "The Stranger",
     author: "Albert Camus",
     status: "read",
     rating: 8.5,
-    note: "Condemned less for the killing than for refusing to perform grief at his mother's funeral."
+    note: "The famous coldness took me a second reading to stop fighting, and once I did I understood he is condemned less for the killing than for refusing to fake the grief everyone expects."
   },
   {
     title: "Memoirs from the House of the Dead",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 8.5,
-    note: "Four years in a Siberian camp, observed rather than protested. The source of everything he later believed about suffering."
+    note: "He turned his four years in a Siberian prison camp into something closer to patient anthropology than complaint, and you can feel him assembling the ideas about suffering the later novels are built on."
   },
   {
     title: "The Overcoat",
     author: "Nikolai Gogol",
     status: "read",
     rating: 8,
-    note: "A clerk saves for a coat, is briefly dignified by it, loses it, dies, and comes back to take other people's."
+    note: "A downtrodden clerk is briefly made whole by a new coat and destroyed by its loss, and the whole tradition of Russian sympathy for the small man seems to start right here."
   },
   {
     title: "The Little Tragedies",
     author: "Alexander Pushkin",
     status: "read",
     rating: 8,
-    note: "Four verse dramas, one consuming passion each: greed, envy, lust, and defiance in the face of plague."
+    note: "Pushkin can take a passion as large as greed or envy and exhaust it inside a single scene, which is far harder than the ease of it makes it look."
   },
   {
     title: "Poor Liza",
     author: "Nikolai Karamzin",
     status: "read",
     rating: 8,
-    note: "A peasant girl is abandoned by a nobleman and drowns herself. The book that made Russian feeling legitimate.",
-    essay: "writing.html"
+    note: "The doomed romance matters less than what surrounds it, since Karamzin is really writing about how people color the world to match their feelings and then reach for God or love to explain what they cannot account for.",
+    essay: "work.html"
   },
   {
     title: "Dr. Jekyll and Mr. Hyde",
     author: "Robert Louis Stevenson",
     status: "read",
     rating: 7.8,
-    note: "A doctor separates his virtuous self from his monstrous one and loses the ability to choose between them."
+    note: "Everyone already knows the twist, which is exactly why the book is better than its reputation, because it is really about how much a respectable man enjoys the license to stop being one."
   },
   {
     title: "Nevsky Prospekt, The Nose, Diary of a Madman",
     author: "Nikolai Gogol",
     status: "read",
     rating: 7.5,
-    note: "A nose achieves higher rank than its owner. The grotesque used as a method for describing a city."
+    note: "A man's nose detaches and outranks him, and Gogol makes the whole absurdity feel like nothing stranger than ordinary Petersburg bureaucracy."
   },
   {
     title: "Netochka Nezvanova",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 7.5,
-    note: "An unfinished novel about a girl raised by a delusional stepfather, cut off by the author's arrest."
+    note: "The novel breaks off mid-sentence where the police arrested its author, and even in that fragment you can see the whole later Dostoevsky forming in the childhood wounds and dependencies."
   },
   {
     title: "Notes from Underground",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 7.4,
-    note: "A spiteful monologue against the premise that people act in their own interest. Often called the first existentialist novel."
+    note: "The narrator argues against his own interests purely to prove that he is free, and makes himself wretched winning an argument that nobody was having."
   },
   {
     title: "The Double",
     author: "Fyodor Dostoevsky",
     status: "read",
     rating: 7,
-    note: "A timid clerk meets his exact copy, socially fluent and ruthless, and is quietly displaced by him."
+    note: "The idea of being quietly replaced by a smoother, crueler version of yourself is sharper than the early Gogol-imitating execution that carries it here."
   },
   {
     title: "Eugene Onegin",
     author: "Alexander Pushkin",
     status: "read",
     rating: 7,
-    note: "A dandy refuses a woman's love, kills his friend in a duel, and wants her once she is unavailable."
+    note: "The verse is supposed to be untranslatable and I read it anyway, and Onegin wanting Tatyana only once she is safely unavailable is the most honest thing in him."
   },
   {
     title: "The Captain's Daughter",
     author: "Alexander Pushkin",
     status: "read",
     rating: 7,
-    note: "A young officer survives a peasant rebellion on the strength of a single earlier kindness."
+    note: "A single early act of kindness quietly pays for itself across an entire peasant rebellion, which is Pushkin's cleanest case that honor is practical rather than merely noble."
   },
   {
     title: "Tales of Belkin",
     author: "Alexander Pushkin",
     status: "read",
     rating: 7,
-    note: "Deceptively plain stories that set up genre expectations and then decline to pay them off."
+    note: "Pushkin sets up every genre expectation and then declines, with a straight face, to pay any of them off, and the stories are much slyer than their plainness lets on."
   },
   {
     title: "The Gypsies",
     author: "Alexander Pushkin",
     status: "read",
     rating: 6.7,
-    note: "A man flees civilisation for a freer life, then murders out of jealousy and is expelled for it."
+    note: "A man flees civilization for a freer life and carries its ugliest instinct, jealousy, along with him, which the poem understands even when its hero does not."
   },
   {
     title: "Heart of Darkness",
     author: "Joseph Conrad",
     status: "read",
     rating: 6.5,
-    note: "Upriver to retrieve a man who has made himself a god. Deliberately unresolved about what the horror is."
+    note: "The prose withholds so relentlessly that it nearly withholds meaning itself, and I suspect it is admired more than it is enjoyed by most people who say otherwise."
   },
   {
     title: "A Hero of Our Time",
     author: "Mikhail Lermontov",
     status: "read",
     rating: 6.5,
-    note: "Linked novellas assembling a charming, destructive officer who sees his own emptiness perfectly clearly. Worth rereading more carefully."
+    note: "This is the original charming, self-aware, destructive officer that every later version is quietly copying, and I want to reread it more carefully before I fully trust my own rating."
   },
   {
     title: "Boris Godunov",
     author: "Alexander Pushkin",
     status: "read",
     rating: 6.5,
-    note: "A tsar haunted by a child's murder faces a pretender claiming to be that child."
+    note: "Shakespeare rewritten in Russian, with guilt sitting uneasily on the throne, and it lives more as an ambition than as a play you actually want to sit through."
   },
   {
     title: "Jane Eyre",
     author: "Charlotte Brontë",
     status: "read",
-    rating: 6,
-    note: "A governess refuses to compromise her integrity for love, Gothic secret in the attic notwithstanding."
+    rating: 7.5,
+    note: "Jane's refusal to compromise herself is genuinely bracing even when it costs her everything, and it survives the creaky Gothic contraptions Bronte keeps building around it."
   },
 
   /* ---- want to read ---- */
