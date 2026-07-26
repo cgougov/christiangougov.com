@@ -200,7 +200,6 @@ button.strip-item {
 
 .drop { border-top: 0.5px solid var(--rule); margin: 3.25rem 0 0; padding: 1.5rem 0 0; }
 .drop-label { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin: 0; }
-.drop-gloss { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin: 4px 0 0; }
 .drop-body { font-size: 1.1rem; line-height: 1.5; margin: 0.85rem 0 0; }
 .drop-body.quote { font-style: italic; }
 .drop-source { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin: 0.7rem 0 0; }

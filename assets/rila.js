@@ -656,10 +656,6 @@
     body.textContent = drop.text;
     body.classList.add('quote');
     document.getElementById('drop-source').textContent = drop.source;
-    var dt = new Date(drop.date + 'T00:00:00');
-    document.getElementById('drop-gloss').textContent =
-      'the latest drop  \u00b7  ' +
-      dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
   }
 
   /* ----- name, season, theme ----- */

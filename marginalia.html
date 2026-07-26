@@ -73,9 +73,7 @@
 
     var meta = document.createElement('p');
     meta.className = 'marginalia-meta';
-    var date = new Date(entry.date + 'T00:00:00');
-    meta.textContent = entry.source + '  ·  ' +
-      date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    meta.textContent = entry.source;
     item.appendChild(meta);
 
     list.appendChild(item);
