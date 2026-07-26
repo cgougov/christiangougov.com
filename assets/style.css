@@ -67,10 +67,18 @@ body {
 .name button:hover { color: var(--red); }
 
 .identity {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   line-height: 1.7;
   color: var(--ink-soft);
   margin: 0.85rem 0 0;
+}
+
+.thesis {
+  max-width: 43ch;
+  margin: 1rem auto 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
 }
 
 /* ---------- painting ---------- */
@@ -411,6 +419,7 @@ a:focus-visible, button:focus-visible {
   .page { padding: 2.25rem 1.25rem 3rem; }
   .proverb { font-size: 1.05rem; }
   .identity { font-size: 0.85rem; }
+  .thesis { font-size: 0.95rem; }
   .strip {
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 4px 0;
