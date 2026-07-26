@@ -26,11 +26,10 @@
 
   <footer class="note" style="margin-top:3.5rem">
     <p class="colophon">
-      <span>Christian Gougov</span>
+      <span class="season-note"></span>
       <span class="colophon-right">
         <span class="email">cg5336@princeton.edu</span>
         <a href="https://www.linkedin.com/in/christian-gougov-64944630a/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/cgougov" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://github.com/cgougov/christiangougov.com" target="_blank" rel="noopener noreferrer">source</a>
         <button id="theme-toggle" type="button">light</button>
       </span>
@@ -51,6 +50,9 @@
   try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
   function sync() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; }
   sync();
+  var words = ['зима', 'зима', 'зима', 'пролет', 'пролет', 'лято', 'лято', 'лято', 'есен', 'есен', 'есен', 'зима'];
+  document.querySelector('.season-note').textContent =
+    words[new Date().getMonth()] + '  \u00b7  ' + new Date().toLocaleDateString('en-GB', { month: 'long' });
   btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);

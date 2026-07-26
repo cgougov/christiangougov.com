@@ -71,17 +71,6 @@ body {
   margin: 0.85rem 0 0;
 }
 
-.writing-link {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--ink);
-  text-decoration: none;
-  margin-top: 0.8rem;
-}
-
-.writing-link:hover { color: var(--red); }
-
 /* ---------- painting ---------- */
 
 .painting { margin: 0; text-align: center; }
