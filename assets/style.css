@@ -9,8 +9,6 @@
   --rule:      #262A24;
   --lit:       #1D211B;
   --red:       #C4564C;
-  --bird-rest: #347874;
-  --bird-flight: #8FD4C2;
 }
 
 :root[data-theme="light"] {
@@ -21,8 +19,6 @@
   --rule:      #DFDDD5;
   --lit:       #EFEDE6;
   --red:       #B33A34;
-  --bird-rest: #5D9A97;
-  --bird-flight: #2E6971;
 }
 
 :root {
@@ -172,9 +168,9 @@ button.strip-item {
   left: 0;
   width: 20px;
   height: 14px;
-  color: var(--bird-rest);
+  color: var(--red);
   pointer-events: none;
-  opacity: 0.84;
+  opacity: 0.9;
   will-change: transform;
   transition: opacity 120ms ease;
 }
@@ -189,7 +185,6 @@ button.strip-item {
 
 .strip-bird .bird-flight { display: none; }
 .strip-bird.is-flying .bird-rest { display: none; }
-.strip-bird.is-flying { color: var(--bird-flight); }
 .strip-bird.is-flying .bird-flight { display: block; }
 .strip-bird .bird-wing { transform-box: fill-box; transform-origin: center; }
 .strip-bird.is-flying.wing-up .bird-wing-left { transform: translateY(-1px); }

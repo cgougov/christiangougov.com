@@ -573,9 +573,13 @@
     }
 
     function scheduleFlight() {
+      var shortRest = Math.random() < 0.3;
+      var delay = shortRest
+        ? 3000 + Math.random() * 2000
+        : 7000 + Math.random() * 5000;
       restTimer = setTimeout(function () {
         flyTo(chooseNext());
-      }, 3000 + Math.random() * 2000);
+      }, delay);
     }
 
     function land(item) {
@@ -604,7 +608,10 @@
         y: Math.max(-32, Math.min(start.y, end.y) - arcHeight)
       };
       var began = performance.now();
-      var duration = 1100;
+      var pathLength =
+        Math.sqrt(Math.pow(control.x - start.x, 2) + Math.pow(control.y - start.y, 2)) +
+        Math.sqrt(Math.pow(end.x - control.x, 2) + Math.pow(end.y - control.y, 2));
+      var duration = Math.max(1200, pathLength / 120 * 1000);
 
       function frame(ts) {
         var t = Math.min((ts - began) / duration, 1);
