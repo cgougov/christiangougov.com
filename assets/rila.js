@@ -312,7 +312,10 @@
     var k = cellFrom(e);
     if (k < 0) return;
     var c = cfg[LAKES[k].id] || {};
-    if (c.live && c.url) window.location.href = c.url;
+    if (c.live && c.url) {
+      if (c.target === '_blank') window.open(c.url, '_blank', 'noopener');
+      else window.location.href = c.url;
+    }
   });
 
   /* ----- the strip ----- */
@@ -322,6 +325,10 @@
     var c = cfg[l.id] || {};
     var a = document.createElement('a');
     a.href = (c.live && c.url) ? c.url : '#geography';
+    if (c.target === '_blank') {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
     if (!c.live) a.classList.add('dim');
     a.innerHTML = '<span class="bg">' + l.bg + '</span><span class="use">' + (c.use || '') + '</span>';
     a.addEventListener('mouseenter', function () { show(i); });
