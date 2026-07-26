@@ -276,7 +276,7 @@
 
   var readout = document.getElementById('readout');
   var cfg = (window.SITE && window.SITE.LAKES) || {};
-  var links = [];
+  var stripByLake = {};
   var activeK = -1;
   var messageUntil = 0;
   var messageTimer = null;
@@ -295,9 +295,11 @@
   function show(k) {
     activeK = k;
     highlight(k);
-    links.forEach(function (a, i) { a.classList.toggle('lit', i === k); });
+    Object.keys(stripByLake).forEach(function (id) {
+      stripByLake[id].classList.toggle('lit', k >= 0 && id === LAKES[k].id);
+    });
     if (Date.now() < messageUntil) return;
-    if (k < 0) { readout.textContent = 'Seven lakes. Hover one.'; return; }
+    if (k < 0) { readout.textContent = ''; return; }
     var l = LAKES[k], c = cfg[l.id] || {};
     readout.innerHTML = '<span class="live">' + l.bg + '</span>  \u00b7  ' + l.en +
       '  \u00b7  ' + l.alt.toLocaleString('en-US') + ' m  \u00b7  ' + (c.use || '');
@@ -369,6 +371,7 @@
   /* ----- the strip ----- */
 
   var strip = document.getElementById('strip');
+  var STRIP_ORDER = ['okoto', 'babreka', 'bliznaka', 'salzata', 'trilistnika', 'ribnoto', 'dolnoto'];
 
   function silhouette(lake) {
     var NS = 'http://www.w3.org/2000/svg';
@@ -395,7 +398,9 @@
     return svg;
   }
 
-  LAKES.forEach(function (l, i) {
+  STRIP_ORDER.forEach(function (id) {
+    var i = LAKES.findIndex(function (lake) { return lake.id === id; });
+    var l = LAKES[i];
     var c = cfg[l.id] || {};
     var tag = !c.live ? 'span' : c.action === 'copy' ? 'button' : 'a';
     var item = document.createElement(tag);
@@ -434,7 +439,8 @@
     item.addEventListener('mouseleave', function () { show(-1); });
     item.addEventListener('focus', function () { show(i); });
     item.addEventListener('blur', function () { show(-1); });
-    strip.appendChild(item); links.push(item);
+    strip.appendChild(item);
+    stripByLake[l.id] = item;
   });
 
   /* ----- latest drop: the newest marginalia entry ----- */
