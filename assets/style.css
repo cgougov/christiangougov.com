@@ -222,7 +222,19 @@ body {
 .work-head h1 { font-size: 1.35rem; font-weight: 300; margin: 1.5rem 0 0; }
 .work-head p { font-size: 0.9rem; color: var(--ink-soft); margin: 0.6rem 0 0; max-width: 46ch; }
 
-.shelf {
+.work-group + .work-group { margin-top: 3.25rem; }
+
+.work-group h2 {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-faint);
+  margin: 0 0 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.work-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 2.5rem 2rem;
@@ -353,7 +365,7 @@ a:focus-visible, button:focus-visible {
   .identity { font-size: 0.85rem; }
   .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .links { gap: 1.25rem; }
-  .shelf { grid-template-columns: 1fr; gap: 2rem; }
+  .work-grid { grid-template-columns: 1fr; gap: 2rem; }
   .page-wide { max-width: none; }
   #rila { cursor: pointer; }
   .colophon { flex-direction: column; align-items: flex-start; gap: 0.5rem; }

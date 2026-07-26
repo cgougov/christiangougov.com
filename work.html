@@ -78,8 +78,29 @@
   }
 
   var THUMB_W = 260;
+  var groupsByKind = {};
 
   works.forEach(function (w) {
+    var kind = w.kind || 'Document';
+    var group = groupsByKind[kind];
+
+    if (!group) {
+      var section = document.createElement('section');
+      section.className = 'work-group';
+
+      var heading = document.createElement('h2');
+      heading.textContent = kind;
+      section.appendChild(heading);
+
+      var grid = document.createElement('div');
+      grid.className = 'work-grid';
+      section.appendChild(grid);
+
+      group = { section: section, grid: grid };
+      groupsByKind[kind] = group;
+      shelf.appendChild(section);
+    }
+
     var href = w.file || w.url || '#';
 
     var card = document.createElement('a');
@@ -97,7 +118,7 @@
       '<span class="card-title">' + w.title + '</span>' +
       (w.blurb ? '<span class="card-blurb">' + w.blurb + '</span>' : '');
 
-    shelf.appendChild(card);
+    group.grid.appendChild(card);
 
     if (w.file && window.pdfjsLib) card.dataset.pdf = w.file;
   });
