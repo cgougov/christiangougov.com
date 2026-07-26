@@ -14,6 +14,7 @@ A personal homepage. The Seven Rila Lakes, drawn in pixels, used as navigation.
 | `writing.html` | The Writing page shell | Rarely |
 | `reading.html` | The Reading page shell | Rarely |
 | `marginalia.html` | The Marginalia page shell | Rarely |
+| `about.html` | The About page and its fixed copy | Rarely |
 | `data/site.js` | Lake links and state | When a section changes |
 | `data/marginalia.js` | Quotes, newest first | **When adding a quote** |
 | `data/reading.js` | Reading list and ratings | **When updating books** |
@@ -28,8 +29,8 @@ framework. The Writing page needs a local server to render PDF previews.
 
 ## Page order
 
-Everything above the fold on a laptop: name, what you do, the Writing link,
-the painting, the proverb as its caption, and the seven-lake silhouette strip.
+Everything above the fold on a laptop: name, one identity line, the painting,
+the proverb as its caption, and the seven-lake silhouette strip.
 Последната капка and the footnote sit below.
 
 That order is the argument. Who I am, what I am made of, where to find me.
@@ -64,7 +65,7 @@ published, and it survives you changing Google accounts.
 {
   title: "...",
   blurb: "One sentence on what it argues.",
-  kind: "Memo",          // Memo, Analysis, Essay, whatever fits
+  kind: "Papers",        // Papers or Notes
   date: "2026-06",
   file: "writing/gp-led-secondaries.pdf"
 }
@@ -82,18 +83,18 @@ security rule, not a bug in the page.
 
 ## Turning on a lake
 
-Four of the seven are live. To switch another on, give it a URL and set
+Six of the seven are live. To switch another on, give it a URL and set
 `live: true`. A lake that isn't live still appears in the painting, it just
 isn't clickable and reads muted in the strip. Don't switch one on until there
 is something behind it.
 
 | id | Name | Meaning | Altitude | Holds |
 |---|---|---|---|---|
-| `salzata` | Сълзата | The Tear | 2,535 m | journal |
-| `okoto` | Окото | The Eye | 2,440 m | reading |
-| `babreka` | Бъбрекът | The Kidney | 2,282 m | marginalia |
-| `bliznaka` | Близнака | The Twin | 2,243 m | meet |
-| `trilistnika` | Трилистника | The Trefoil | 2,216 m | poetry |
+| `salzata` | Сълзата | The Tear | 2,535 m | now |
+| `okoto` | Окото | The Eye | 2,440 m | writing |
+| `babreka` | Бъбрекът | The Kidney | 2,282 m | reading |
+| `bliznaka` | Близнака | The Twin | 2,243 m | marginalia |
+| `trilistnika` | Трилистника | The Trefoil | 2,216 m | about |
 | `ribnoto` | Рибното | The Fish | 2,184 m | building |
 | `dolnoto` | Долното | The Lower | 2,095 m | contact |
 
@@ -118,6 +119,9 @@ The palette follows the actual month, no interaction required.
 - April to May: green with snow still lying high up
 - June to August: full summer
 - September to November: ochre and rust
+
+The breathing lake glow, bird, and rare dark-sky shooting star are disabled
+when the visitor requests reduced motion.
 
 To preview another season, change `var SEASON = seasonNow();` in `assets/rila.js` to
 `var SEASON = 'winter';` and change it back before deploying.
@@ -167,6 +171,8 @@ waiting period.
 
 - [ ] Check every live lake destination
 - [ ] Check the Writing PDFs and Reading essay links
+- [ ] Check contact copy feedback and reduced-motion behavior
+- [ ] Confirm Reading is ordered by rating
 - [ ] Check the altitudes
 - [ ] Look at it on a phone
 
