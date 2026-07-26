@@ -9,17 +9,17 @@ window.SITE = window.SITE || {};
 /* The seven lakes, highest to lowest.
    live: false keeps the lake in the painting but not clickable. */
 window.SITE.LAKES = {
-  salzata:     { use: "journal",    url: "", live: false },
-  okoto:       { use: "reading",    url: "reading.html", live: true },
-  babreka:     { use: "marginalia", url: "marginalia.html", live: true },
-  bliznaka:    {
-    use: "meet",
-    url: "https://calendly.com/cg5336-princeton/30min",
+  salzata:     { use: "now",        url: "", live: false },
+  okoto:       { use: "writing",    url: "writing.html", live: true },
+  babreka:     { use: "reading",    url: "reading.html", live: true },
+  bliznaka:    { use: "marginalia", url: "marginalia.html", live: true },
+  trilistnika: { use: "about",      url: "about.html", live: true },
+  ribnoto:     {
+    use: "building",
+    url: "https://github.com/cgougov",
     target: "_blank",
     live: true
   },
-  trilistnika: { use: "poetry",     url: "",                         live: false },
-  ribnoto:     { use: "building",   url: "",                         live: false },
   dolnoto:     {
     use: "contact",
     action: "copy",
