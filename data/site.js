@@ -18,7 +18,12 @@ window.SITE.LAKES = {
     target: "_blank",
     live: true
   },
-  trilistnika: { use: "writing",    url: "",                         live: false },
+  trilistnika: { use: "poetry",     url: "",                         live: false },
   ribnoto:     { use: "building",   url: "",                         live: false },
-  dolnoto:     { use: "contact",    url: "mailto:cg5336@princeton.edu", live: true }
+  dolnoto:     {
+    use: "contact",
+    action: "copy",
+    value: "cg5336@princeton.edu",
+    live: true
+  }
 };

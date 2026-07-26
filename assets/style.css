@@ -151,6 +151,14 @@ body {
   transition: background 120ms ease;
 }
 
+button.strip-item {
+  width: 100%;
+  font: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
 .strip-item:hover,
 .strip-item:focus-visible,
 .strip-item.lit { background: var(--lit); }

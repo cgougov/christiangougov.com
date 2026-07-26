@@ -277,6 +277,9 @@
   var readout = document.getElementById('readout');
   var cfg = (window.SITE && window.SITE.LAKES) || {};
   var links = [];
+  var activeK = -1;
+  var messageUntil = 0;
+  var messageTimer = null;
 
   function highlight(k) {
     paintAll();
@@ -290,12 +293,61 @@
   }
 
   function show(k) {
+    activeK = k;
     highlight(k);
     links.forEach(function (a, i) { a.classList.toggle('lit', i === k); });
+    if (Date.now() < messageUntil) return;
     if (k < 0) { readout.textContent = 'Seven lakes. Hover one.'; return; }
     var l = LAKES[k], c = cfg[l.id] || {};
     readout.innerHTML = '<span class="live">' + l.bg + '</span>  \u00b7  ' + l.en +
       '  \u00b7  ' + l.alt.toLocaleString('en-US') + ' m  \u00b7  ' + (c.use || '');
+  }
+
+  function feedback(message) {
+    messageUntil = Date.now() + 2000;
+    readout.textContent = message;
+    if (messageTimer) clearTimeout(messageTimer);
+    messageTimer = setTimeout(function () {
+      messageUntil = 0;
+      show(activeK);
+    }, 2000);
+  }
+
+  function fallbackCopy(value) {
+    var input = document.createElement('textarea');
+    input.value = value;
+    input.setAttribute('readonly', '');
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    input.select();
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(input);
+    feedback(copied ? value + ' copied' : 'Copy failed \u2014 ' + value);
+  }
+
+  function copyContact(value) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(function () {
+        feedback(value + ' copied');
+      }, function () {
+        fallbackCopy(value);
+      });
+    } else {
+      fallbackCopy(value);
+    }
+  }
+
+  function activate(k) {
+    var c = cfg[LAKES[k].id] || {};
+    if (!c.live) return;
+    if (c.action === 'copy') {
+      copyContact(c.value);
+    } else if (c.url) {
+      if (c.target === '_blank') window.open(c.url, '_blank', 'noopener,noreferrer');
+      else window.location.href = c.url;
+    }
   }
 
   function cellFrom(ev) {
@@ -311,11 +363,7 @@
   cv.addEventListener('click', function (e) {
     var k = cellFrom(e);
     if (k < 0) return;
-    var c = cfg[LAKES[k].id] || {};
-    if (c.live && c.url) {
-      if (c.target === '_blank') window.open(c.url, '_blank', 'noopener,noreferrer');
-      else window.location.href = c.url;
-    }
+    activate(k);
   });
 
   /* ----- the strip ----- */
@@ -349,11 +397,15 @@
 
   LAKES.forEach(function (l, i) {
     var c = cfg[l.id] || {};
-    var item = document.createElement(c.live ? 'a' : 'span');
+    var tag = !c.live ? 'span' : c.action === 'copy' ? 'button' : 'a';
+    var item = document.createElement(tag);
     item.className = 'strip-item';
     item.setAttribute('aria-label', l.bg + ', ' + l.en + ', ' + (c.use || ''));
 
-    if (c.live) {
+    if (c.action === 'copy') {
+      item.type = 'button';
+      item.addEventListener('click', function () { activate(i); });
+    } else if (c.live) {
       item.href = c.url || '#';
       if (c.target === '_blank') {
         item.target = '_blank';
