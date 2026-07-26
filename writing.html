@@ -6,6 +6,7 @@
 <title>Writing &middot; Christian Gougov</title>
 <meta name="description" content="Stuff I've written.">
 
+<script src="assets/site-ui.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -44,23 +45,6 @@
 <script>
 (function () {
   'use strict';
-
-  /* ----- theme ----- */
-  var STORE = 'theme';
-  var root = document.documentElement;
-  var btn = document.getElementById('theme-toggle');
-  try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  function sync() { btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; }
-  sync();
-  var words = ['зима', 'зима', 'зима', 'пролет', 'пролет', 'лято', 'лято', 'лято', 'есен', 'есен', 'есен', 'зима'];
-  document.querySelector('.season-note').textContent =
-    words[new Date().getMonth()] + '  \u00b7  ' + new Date().toLocaleDateString('en-GB', { month: 'long' });
-  btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem(STORE, next); } catch (e) {}
-    sync();
-  });
 
   /* ----- the shelf ----- */
   var raw = (window.SITE && window.SITE.WRITINGS) || [];

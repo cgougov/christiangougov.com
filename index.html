@@ -6,6 +6,7 @@
 <title>Christian Gougov</title>
 <meta name="description" content="Princeton ORFE. Investing, writing, and reading. Drop by drop.">
 
+<script src="assets/site-ui.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -30,20 +31,22 @@
   <!-- ---------- what I am made of ---------- -->
   <figure class="painting">
     <canvas id="rila" role="img"
-      aria-label="A pixel painting of the Seven Rila Lakes seen from above, each lake linking to a section of this site."></canvas>
+      aria-label="A pixel painting of the Seven Rila Lakes seen from above."
+      aria-describedby="strip-instructions"></canvas>
     <figcaption class="caption">
-      <span class="proverb">Капка по капка, вир става.</span>
+      <span class="proverb" lang="bg">Капка по капка, вир става.</span>
       <span class="gloss">Drop by drop, a pool forms</span>
     </figcaption>
   </figure>
 
-  <p id="readout" class="readout"></p>
+  <p id="readout" class="readout" role="status" aria-live="polite" aria-atomic="true"></p>
 
+  <p id="strip-instructions" class="sr-only">Use the labelled lake icons below for the same destinations shown in the painting.</p>
   <nav class="strip" id="strip" aria-label="Sections"></nav>
 
   <!-- ---------- below the fold ---------- -->
   <section class="drop" aria-labelledby="drop-label">
-    <p class="drop-label" id="drop-label">Последната капка</p>
+    <p class="drop-label" id="drop-label" lang="bg">Последната капка</p>
     <blockquote class="drop-body" id="drop-body"></blockquote>
     <p class="drop-source" id="drop-source"></p>
   </section>

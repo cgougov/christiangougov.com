@@ -20,7 +20,9 @@ A personal homepage. The Seven Rila Lakes, drawn in pixels, used as navigation.
 | `data/reading.js` | Reading list and ratings | **When updating books** |
 | `data/writings.js` | Writing shelf entries | **When adding writing** |
 | `assets/style.css` | Palette, type, layout | Rarely |
+| `assets/site-ui.js` | Shared theme toggle and season label | Rarely |
 | `assets/rila.js` | Lake geometry, seasons, rendering | Rarely |
+| `scripts/smoke_check.py` | Local and CI integrity checks | When site structure changes |
 
 ## Running it
 
@@ -42,13 +44,12 @@ Add a quote to the top of the array in `data/marginalia.js`:
 ```js
 {
   text: "...",
-  source: "...",
-  date: "2026-08-04"
+  source: "..."
 }
 ```
 
-The first entry appears automatically on the homepage as the latest drop. The
-date is visible on purpose. It is a staleness detector pointed at you.
+The first entry appears automatically on the homepage as the latest drop.
+Array order is the source of recency; quotes do not carry dates.
 
 ## Adding a piece to Writing
 
@@ -167,6 +168,7 @@ waiting period.
 
 ## Before you publish
 
+- [ ] Run `python3 scripts/smoke_check.py`
 - [ ] Check every live lake destination
 - [ ] Check the Writing PDFs and Reading essay links
 - [ ] Check contact copy feedback and reduced-motion behavior

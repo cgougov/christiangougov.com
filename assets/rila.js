@@ -56,9 +56,6 @@
 
   /* ----- palettes ----- */
 
-  var WORDS = { summer: '\u043B\u044F\u0442\u043E', autumn: '\u0435\u0441\u0435\u043D',
-                winter: '\u0437\u0438\u043C\u0430', spring: '\u043F\u0440\u043E\u043B\u0435\u0442' };
-
   var LINES = {
     summer: { snow: 0.82, rock: 0.52 }, autumn: { snow: 0.78, rock: 0.48 },
     winter: { snow: 0.42, rock: 0.30 }, spring: { snow: 0.64, rock: 0.46 }
@@ -368,7 +365,7 @@
     if (Date.now() < messageUntil) return;
     if (k < 0) { readout.textContent = ''; return; }
     var l = LAKES[k], c = cfg[l.id] || {};
-    readout.innerHTML = '<span class="live">' + l.bg + '</span>  \u00b7  ' + l.en +
+    readout.innerHTML = '<span class="live" lang="bg">' + l.bg + '</span>  \u00b7  ' + l.en +
       '  \u00b7  ' + l.alt.toLocaleString('en-US') + ' m  \u00b7  ' + (c.use || '');
   }
 
@@ -527,22 +524,22 @@
     bird.className = 'strip-bird';
     bird.setAttribute('aria-hidden', 'true');
     bird.innerHTML =
-      '<svg viewBox="0 0 16 11" focusable="false">' +
+      '<svg viewBox="0 0 20 14" focusable="false">' +
         '<g class="bird-rest">' +
-          '<rect x="5" y="3" width="6" height="4"/>' +
-          '<rect x="10" y="2" width="3" height="3"/>' +
-          '<rect x="13" y="3" width="2" height="1"/>' +
-          '<rect x="3" y="4" width="2" height="2"/>' +
-          '<rect x="7" y="7" width="1" height="2"/>' +
-          '<rect x="10" y="7" width="1" height="2"/>' +
+          '<rect x="6" y="4" width="8" height="5"/>' +
+          '<rect x="13" y="3" width="4" height="4"/>' +
+          '<rect x="17" y="5" width="2" height="1"/>' +
+          '<rect x="3" y="5" width="3" height="2"/>' +
+          '<rect x="8" y="9" width="1" height="3"/>' +
+          '<rect x="12" y="9" width="1" height="3"/>' +
         '</g>' +
         '<g class="bird-flight">' +
-          '<rect x="6" y="4" width="5" height="3"/>' +
-          '<rect x="10" y="3" width="3" height="3"/>' +
-          '<rect x="13" y="4" width="2" height="1"/>' +
-          '<rect x="4" y="5" width="2" height="1"/>' +
-          '<rect class="bird-wing bird-wing-left" x="2" y="2" width="5" height="2"/>' +
-          '<rect class="bird-wing bird-wing-right" x="10" y="1" width="4" height="2"/>' +
+          '<rect x="7" y="6" width="7" height="4"/>' +
+          '<rect x="13" y="4" width="4" height="4"/>' +
+          '<rect x="17" y="6" width="2" height="1"/>' +
+          '<rect x="4" y="7" width="3" height="2"/>' +
+          '<rect class="bird-wing bird-wing-left" x="2" y="2" width="7" height="3"/>' +
+          '<rect class="bird-wing bird-wing-right" x="12" y="1" width="6" height="3"/>' +
         '</g>' +
       '</svg>';
     strip.appendChild(bird);
@@ -550,7 +547,7 @@
     var current = liveItems[0];
     var restTimer = null;
     var flightFrame = null;
-    var BIRD_W = 16, BIRD_H = 11;
+    var BIRD_W = 20, BIRD_H = 14;
 
     function perch(item) {
       var stripRect = strip.getBoundingClientRect();
@@ -558,7 +555,7 @@
       return {
         x: Math.max(0, Math.min(stripRect.width - BIRD_W,
           iconRect.left - stripRect.left + iconRect.width / 2 - BIRD_W / 2)),
-        y: Math.max(0, Math.min(stripRect.height - BIRD_H,
+        y: Math.max(-12, Math.min(stripRect.height - BIRD_H,
           iconRect.top - stripRect.top - BIRD_H + 3))
       };
     }
@@ -598,12 +595,16 @@
       var start = perch(current);
       var end = perch(next);
       var stripRect = strip.getBoundingClientRect();
+      var distance = Math.sqrt(
+        Math.pow(end.x - start.x, 2) + Math.pow(end.y - start.y, 2)
+      );
+      var arcHeight = Math.min(42, 24 + distance * 0.08);
       var control = {
         x: Math.max(0, Math.min(stripRect.width - BIRD_W, (start.x + end.x) / 2)),
-        y: Math.max(0, Math.min(start.y, end.y) - 18)
+        y: Math.max(-32, Math.min(start.y, end.y) - arcHeight)
       };
       var began = performance.now();
-      var duration = 950;
+      var duration = 1100;
 
       function frame(ts) {
         var t = Math.min((ts - began) / duration, 1);
@@ -613,7 +614,7 @@
           y: inv * inv * start.y + 2 * inv * t * control.y + t * t * end.y
         };
         point.x = Math.max(0, Math.min(stripRect.width - BIRD_W, point.x));
-        point.y = Math.max(0, Math.min(stripRect.height - BIRD_H, point.y));
+        point.y = Math.max(-32, Math.min(stripRect.height - BIRD_H, point.y));
         position(point);
         bird.classList.toggle('wing-up', Math.floor((ts - began) / 120) % 2 === 0);
 
@@ -666,23 +667,9 @@
     nameBtn.textContent = nameBtn.textContent.trim() === LATIN ? CYR : LATIN;
   });
 
-  document.getElementById('season-note').textContent =
-    WORDS[SEASON] + '  \u00b7  ' + new Date().toLocaleDateString('en-GB', { month: 'long' });
-
-  var STORE = 'theme';
-  var themeBtn = document.getElementById('theme-toggle');
-  try { var saved = localStorage.getItem(STORE); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  function syncTheme() { themeBtn.textContent = mode() === 'dark' ? 'light' : 'dark'; }
-  syncTheme();
-
-  themeBtn.addEventListener('click', function () {
-    root.setAttribute('data-theme', mode() === 'dark' ? 'light' : 'dark');
-    try { localStorage.setItem(STORE, mode()); } catch (e) {}
-    syncTheme();
+  root.addEventListener('site:themechange', function () {
     buildSource(mode());
     paintAll();
   });
-
-  if (saved && saved !== 'dark') { buildSource(mode()); paintAll(); }
 
 })();

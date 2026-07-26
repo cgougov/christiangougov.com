@@ -74,7 +74,7 @@ window.SITE.READING = [
     status: "read",
     rating: 8,
     note: "The doomed romance matters less than what surrounds it, since Karamzin is really writing about how people color the world to match their feelings and then reach for God or love to explain what they cannot account for.",
-    essay: "work.html"
+    essay: "writing.html"
   },
   {
     title: "Dr. Jekyll and Mr. Hyde",

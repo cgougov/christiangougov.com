@@ -5,20 +5,24 @@
   --paper:     #121410;
   --ink:       #E7E4DA;
   --ink-soft:  #9AA096;
-  --ink-faint: #6E756B;
+  --ink-faint: #8A9187;
   --rule:      #262A24;
   --lit:       #1D211B;
   --red:       #C4564C;
+  --bird-rest: #347874;
+  --bird-flight: #8FD4C2;
 }
 
 :root[data-theme="light"] {
   --paper:     #F7F6F2;
   --ink:       #14201B;
   --ink-soft:  #5A6560;
-  --ink-faint: #949B96;
+  --ink-faint: #68736E;
   --rule:      #DFDDD5;
   --lit:       #EFEDE6;
   --red:       #B33A34;
+  --bird-rest: #5D9A97;
+  --bird-flight: #2E6971;
 }
 
 :root {
@@ -78,7 +82,7 @@ body {
 #rila {
   display: block;
   width: 100%;
-  max-width: 460px;
+  max-width: 420px;
   height: auto;
   margin: 0 auto;
   image-rendering: pixelated;
@@ -102,7 +106,7 @@ body {
 .gloss {
   display: block;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint);
   margin-top: 0.55rem;
 }
@@ -156,7 +160,7 @@ button.strip-item {
 .lake-mark { display: block; width: 34px; height: 24px; overflow: visible; }
 .lake-mark polygon { fill: none; stroke: currentColor; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
 .strip .use,
-.strip .soon { display: block; font-family: var(--mono); font-size: 11px; white-space: nowrap; }
+.strip .soon { display: block; font-family: var(--mono); font-size: 12px; white-space: nowrap; }
 .strip .use { color: currentColor; margin-top: 5px; }
 .strip .soon { color: var(--ink-faint); margin-top: 2px; }
 .strip-item.dim { color: var(--ink-faint); cursor: default; }
@@ -166,9 +170,9 @@ button.strip-item {
   z-index: 2;
   top: 0;
   left: 0;
-  width: 16px;
-  height: 11px;
-  color: var(--ink);
+  width: 20px;
+  height: 14px;
+  color: var(--bird-rest);
   pointer-events: none;
   opacity: 0.84;
   will-change: transform;
@@ -177,14 +181,15 @@ button.strip-item {
 
 .strip-bird svg {
   display: block;
-  width: 16px;
-  height: 11px;
+  width: 20px;
+  height: 14px;
   fill: currentColor;
   shape-rendering: crispEdges;
 }
 
 .strip-bird .bird-flight { display: none; }
 .strip-bird.is-flying .bird-rest { display: none; }
+.strip-bird.is-flying { color: var(--bird-flight); }
 .strip-bird.is-flying .bird-flight { display: block; }
 .strip-bird .bird-wing { transform-box: fill-box; transform-origin: center; }
 .strip-bird.is-flying.wing-up .bird-wing-left { transform: translateY(-1px); }
@@ -199,10 +204,10 @@ button.strip-item {
 /* ---------- latest drop ---------- */
 
 .drop { border-top: 0.5px solid var(--rule); margin: 3.25rem 0 0; padding: 1.5rem 0 0; }
-.drop-label { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin: 0; }
+.drop-label { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin: 0; }
 .drop-body { font-size: 1.1rem; line-height: 1.5; margin: 0.85rem 0 0; }
 .drop-body.quote { font-style: italic; }
-.drop-source { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin: 0.7rem 0 0; }
+.drop-source { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); margin: 0.7rem 0 0; }
 
 /* ---------- footnote ---------- */
 
@@ -212,7 +217,7 @@ button.strip-item {
 
 .colophon {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint) !important;
   margin-top: 1.25rem !important;
   display: flex;
@@ -229,7 +234,7 @@ button.strip-item {
 
 #theme-toggle {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint);
   background: none;
   border: 0;
@@ -255,7 +260,7 @@ button.strip-item {
 
 .work-group h2 {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--ink-faint);
   margin: 0 0 1.1rem;
@@ -302,7 +307,7 @@ button.strip-item {
   align-items: center;
   justify-content: center;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint);
 }
 
@@ -311,7 +316,7 @@ button.strip-item {
 .card-meta {
   display: block;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint);
   margin: 0.9rem 0 0;
 }
@@ -328,7 +333,7 @@ button.strip-item {
 
 .reading-group h2 {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--ink-faint);
   margin: 0 0 1.1rem;
@@ -349,7 +354,7 @@ button.strip-item {
 .reading-rating,
 .reading-essay {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
   margin-left: 0.75rem;
 }
@@ -375,7 +380,7 @@ button.strip-item {
 
 .marginalia-meta {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-faint);
   margin: 0.85rem 0 0;
 }
@@ -386,6 +391,18 @@ button.strip-item {
 .about-copy p { font-size: 1rem; line-height: 1.75; margin: 0 0 1.6rem; }
 
 /* ---------- focus and motion ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 a:focus-visible, button:focus-visible {
   outline: 1.5px solid var(--red);
