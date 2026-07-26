@@ -19,7 +19,7 @@
   <header class="work-head">
     <a class="back" href="index.html">&larr; back</a>
     <h1>Reading</h1>
-    <p>Books in progress, finished, and waiting.</p>
+    <p>I like Slavic literature, if you couldn't tell.</p>
   </header>
 
   <div class="reading-list" id="reading-list"></div>
@@ -70,6 +70,9 @@
 
   groups.forEach(function (group) {
     var entries = books.filter(function (book) { return book.status === group.status; });
+    if (group.status === 'read') {
+      entries.sort(function (a, b) { return (b.rating || 0) - (a.rating || 0); });
+    }
     if (!entries.length) return;
 
     var section = document.createElement('section');
@@ -100,17 +103,17 @@
         entry.appendChild(rating);
       }
 
-      if (book.note) {
+      if (group.status !== 'want' && book.note) {
         var note = document.createElement('span');
         note.className = 'reading-note';
         note.textContent = book.note;
         entry.appendChild(note);
       }
 
-      if (book.essay) {
+      if (group.status !== 'want' && book.essay) {
         var essay = document.createElement('a');
         essay.className = 'reading-essay';
-        essay.href = book.essay;
+        essay.href = book.essay === 'work.html' ? 'writing.html' : book.essay;
         essay.textContent = 'essay ↗';
         entry.appendChild(essay);
       }
